@@ -1,0 +1,3497 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>LinguaKey — Smart Translation Keyboard for Android</title>
+  <meta name="description" content="Translate chats directly on screen, type in your language and send in theirs, and access AI writing tools in one sleek Android keyboard." />
+  <meta name="theme-color" content="#0D0B14" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://moza333mo-commits.github.io/linguakey/" />
+  <meta property="og:url" content="https://moza333mo-commits.github.io/linguakey/" />
+  <meta property="og:title" content="LinguaKey — Smart Translation Keyboard for Android" />
+  <meta property="og:description" content="On-screen chat translation with emoji preservation, live typing translation, AI copilot, and quick shortcuts for Android." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230D0B14'/%3E%3Cstop offset='0.5' stop-color='%231E1B38'/%3E%3Cstop offset='1' stop-color='%233B1F7A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='28' fill='url(%23g)'/%3E%3Crect x='22' y='28' width='76' height='22' rx='7' fill='%235695FD'/%3E%3Crect x='38' y='90' width='44' height='9' rx='4.5' fill='%238AB4F8'/%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --bg: #FAFAFC;
+      --surface: #FFFFFF;
+      --surface-subtle: #F3F5F9;
+      --ink: #0B0D12;
+      --ink-secondary: #4B5563;
+      --ink-muted: #6B7280;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --accent: #1A73E8;
+      --accent-soft: rgba(26, 115, 232, 0.10);
+      --success: #10B981;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 14px 34px -14px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-phone: 0 32px 72px -22px rgba(11, 13, 18, 0.34), 0 10px 24px -10px rgba(11, 13, 18, 0.14);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-ar: "Segoe UI", Tahoma, "Noto Sans Arabic", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    html[dir="rtl"] body { font-family: var(--font-ar); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .hero-backdrop {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 760px;
+      background:
+        radial-gradient(58% 48% at 50% 0%, rgba(26, 115, 232, 0.12) 0%, rgba(59, 31, 122, 0.06) 44%, rgba(250, 250, 252, 0) 100%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Sticky Glass Navigation */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 250, 252, 0.84);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      font-size: 1.06rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      box-shadow: 0 4px 12px rgba(59, 31, 122, 0.25);
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: var(--ink-secondary);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: all 0.18s ease;
+    }
+    .lang-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.10);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: transform 0.16s ease, box-shadow 0.18s ease, background 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 13px 26px;
+      font-size: 0.96rem;
+      box-shadow: 0 10px 24px -10px rgba(11, 13, 18, 0.55);
+    }
+    .btn-primary:hover {
+      background: #1B202C;
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      padding: 12px 22px;
+      font-size: 0.94rem;
+    }
+    .btn-secondary:hover { background: var(--surface-subtle); }
+    .btn-sm { padding: 8px 16px; font-size: 0.84rem; }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 64px;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 52px;
+      align-items: center;
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16);
+    }
+    .hero h1 {
+      font-size: clamp(2.25rem, 4.3vw, 3.45rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+    html[dir="rtl"] .hero h1 { letter-spacing: 0; line-height: 1.24; }
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--ink-secondary);
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+    .hero-bot-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 540px;
+      margin-bottom: 18px;
+    }
+    .btn-telegram-hero {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      padding: 17px 24px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #2AABEE 0%, #1D93D2 100%);
+      color: #FFFFFF !important;
+      font-size: 1.06rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(34, 158, 217, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.16) inset;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+    .btn-telegram-hero:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(34, 158, 217, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.24) inset;
+      filter: brightness(1.05);
+    }
+    .hero-support-invite {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: rgba(42, 171, 238, 0.09);
+      border: 1px solid rgba(42, 171, 238, 0.28);
+      color: var(--ink-secondary);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    /* ============================================================
+       REAL-SPEC ANDROID PHONE & LINGUAKEY v1.4.4 UI REPLICA
+       Modeled directly from actual LinguaKey Android screenshots
+       ============================================================ */
+    .phone-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .showcase-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+    }
+    .showcase-tab {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: all 0.18s ease;
+    }
+    .showcase-tab.active {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .phone-frame {
+      width: 344px;
+      background: #06070A;
+      border-radius: 42px;
+      padding: 9px;
+      box-shadow: var(--shadow-phone), inset 0 0 0 1.5px rgba(255, 255, 255, 0.14);
+      direction: ltr;
+      user-select: none;
+    }
+    .phone-screen {
+      background: #111111;
+      border-radius: 33px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      color: #F3F4F6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+    }
+    .ph-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 16px 4px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #F3F4F6;
+      background: #0A0A0A;
+    }
+    .ph-st-left { display: flex; align-items: center; gap: 5px; }
+    .ph-batt {
+      display: inline-flex; align-items: center; gap: 2px;
+      background: #22C55E; color: #052E16; font-size: 9px; font-weight: 800;
+      padding: 1px 5px; border-radius: 99px; line-height: 1.1;
+    }
+    .ph-st-net { font-size: 8.5px; color: #D1D5DB; font-weight: 600; }
+    .ph-camera {
+      width: 10px; height: 10px; background: #000; border-radius: 50%;
+      box-shadow: inset 0 0 2px rgba(255,255,255,0.22);
+    }
+    .ph-chat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 12px 7px;
+      background: #111111;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      gap: 6px;
+    }
+    .ph-top-icons {
+      display: flex; align-items: center; gap: 12px; color: #E5E7EB; font-size: 13px;
+    }
+    .ph-user-right {
+      display: flex; align-items: center; gap: 7px; text-align: right;
+    }
+    .ph-uname { font-size: 13px; font-weight: 700; line-height: 1.1; color: #FFFFFF; }
+    .ph-usub { font-size: 9.5px; color: #9CA3AF; }
+    .ph-back-chev { color: #E5E7EB; font-size: 16px; font-weight: 400; line-height: 1; }
+
+    /* Floating Screen Translation Overlay Pill (exact LinguaKey style) */
+    .lk-float-wrap {
+      display: flex; justify-content: center; padding: 5px 8px 2px; background: #111111;
+    }
+    .lk-float-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #181A20;
+      border: 1px solid #2D313B;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #E5E7EB;
+      cursor: pointer;
+    }
+    .lk-float-badge {
+      background: #1A3A63;
+      color: #8AB4F8;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 700;
+    }
+    .lk-float-badge:hover { background: #234D82; }
+
+    .ph-chat-body {
+      padding: 6px 10px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      height: 196px;
+      overflow-y: auto;
+      background: #111111;
+      position: relative;
+      scroll-behavior: smooth;
+    }
+    .ph-chat-body::-webkit-scrollbar { width: 3px; }
+    .ph-chat-body::-webkit-scrollbar-thumb { background: #2A2D34; border-radius: 99px; }
+    .ph-time {
+      text-align: center;
+      font-size: 9px;
+      color: #7D818B;
+      margin: 1px 0;
+    }
+    .ph-msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      width: 100%;
+    }
+    /* Match real RTL Arabic app screenshot: Outgoing (purple) on LEFT, Incoming (María dark gray + avatar) on RIGHT */
+    .ph-msg-row.out { justify-content: flex-start; }
+    .ph-msg-row.in { justify-content: flex-end; }
+    .ph-bubble {
+      max-width: 78%;
+      padding: 7px 11px;
+      font-size: 11.5px;
+      line-height: 1.38;
+      border-radius: 15px;
+      word-break: break-word;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .ph-bubble.in {
+      background: #262628;
+      color: #F5F5F7;
+      border-bottom-right-radius: 5px;
+      text-align: left;
+    }
+    .ph-bubble.in.rtl { text-align: right; direction: rtl; }
+    .ph-bubble.out {
+      background: #382D78;
+      color: #FFFFFF;
+      border-bottom-left-radius: 5px;
+      text-align: left;
+    }
+    .ph-bubble.out.rtl { text-align: right; direction: rtl; }
+    .ph-bubble.translated-glow {
+      box-shadow: inset 0 0 0 1px rgba(29, 107, 255, 0.45);
+    }
+    .ph-mini-av {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #D4A373, #6B4423);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #FFF;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .ph-mini-flag {
+      position: absolute;
+      right: -3px;
+      bottom: -2px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #111111;
+      display: grid;
+      place-items: center;
+      font-size: 7.5px;
+      line-height: 1;
+    }
+
+    /* Chat Input Bar — Exact Match to image_a6daba.png */
+    .ph-composer {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px 4px;
+      background: #111111;
+    }
+    .ph-mic-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #E5E7EB;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .ph-mic-btn.ready-send {
+      background: #1D6BFF;
+      color: #FFFFFF;
+    }
+    .ph-input-pill {
+      flex: 1;
+      min-height: 30px;
+      background: #222225;
+      border-radius: 18px;
+      padding: 5px 12px;
+      font-size: 11.5px;
+      color: #8E8E93;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: text;
+      border: 1px solid transparent;
+      transition: border-color 0.15s ease;
+    }
+    .ph-input-pill.has-translation {
+      color: #FFFFFF;
+      border-color: rgba(29, 107, 255, 0.55);
+      background: #1A2233;
+    }
+    .ph-input-pill.has-raw {
+      color: #FFFFFF;
+    }
+    .ph-out-text {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: right;
+      direction: auto;
+    }
+    .ph-out-text.ltr-out { text-align: left; direction: ltr; }
+    .ph-out-tag {
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 99px;
+      background: #1D6BFF;
+      color: #FFFFFF;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+
+    /* Chat App Bottom Action Icons Strip (exact row above LinguaKey in image_a6daba.png) */
+    .ph-app-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 4px 10px 6px;
+      background: #111111;
+      color: #D1D5DB;
+      border-bottom: 1px solid #1C1C1E;
+    }
+    .ph-app-ic {
+      width: 24px; height: 22px; display: grid; place-items: center;
+      opacity: 0.85; font-size: 12px; cursor: pointer;
+    }
+    .ph-app-ic:hover { opacity: 1; color: #FFFFFF; }
+
+    /* LinguaKey AMOLED Keyboard Top Bar (exact match to image_a6daba.png & input_view.xml) */
+    .lk-topbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px 4px;
+      background: #08080A;
+      min-height: 38px;
+    }
+    .lk-side-pill {
+      width: 38px;
+      height: 30px;
+      border-radius: 8px;
+      background: #232428;
+      color: #E5E7EB;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+      font-weight: 800;
+    }
+    .lk-side-pill:active { transform: scale(0.94); }
+    .lk-side-pill.active {
+      background: #1D6BFF;
+      color: #FFFFFF;
+      box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.35);
+    }
+    .lk-center-slot {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lk-center-icons {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      color: #A1A6B3;
+    }
+    .lk-icon-btn {
+      width: 30px;
+      height: 28px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: #B4B8C2;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .lk-icon-btn:hover, .lk-icon-btn.active {
+      background: #1E2026;
+      color: #8AB4F8;
+    }
+    .lk-source-wrap {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #141519;
+      border: 1px solid #262932;
+      border-radius: 8px;
+      padding: 2px 6px;
+      min-height: 30px;
+    }
+    .lk-source-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-family: inherit;
+      padding: 2px 2px;
+      user-select: text;
+    }
+    .lk-source-input::placeholder { color: #6B7280; font-size: 10.5px; }
+    .lk-pair-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #1E293B;
+      color: #93C5FD;
+      border: 1px solid #2D4369;
+      border-radius: 6px;
+      padding: 2px 5px;
+      font-size: 9px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .lk-pair-mini:hover { background: #263754; }
+    .lk-clear-x {
+      color: #9CA3AF; font-size: 11px; cursor: pointer; padding: 0 2px; display: none;
+    }
+    .lk-clear-x.show { display: inline; }
+
+    /* Compact Live Alternatives & Language Strip */
+    .lk-live-strip {
+      background: #08080A;
+      padding: 0 8px 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .lk-live-strip::-webkit-scrollbar { display: none; }
+    .lk-alt {
+      background: #181A20;
+      border: 1px solid #2B2F3A;
+      color: #D1D5DB;
+      font-size: 9.5px;
+      padding: 2px 7px;
+      border-radius: 99px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .lk-alt:hover { border-color: #1D6BFF; color: #FFFFFF; }
+    .lk-alt.lang-chip { background: #141B29; border-color: #263B5E; color: #8AB4F8; font-weight: 700; }
+    .lk-alt.lang-chip.on { background: #1D6BFF; border-color: #1D6BFF; color: #FFFFFF; }
+
+    /* Exact AMOLED 5-Row Keyboard matching image_a6daba.png */
+    .lk-kbd {
+      background: #08080A;
+      padding: 2px 4px 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .lk-row {
+      display: flex;
+      gap: 3.5px;
+      justify-content: center;
+    }
+    .lk-k {
+      flex: 1;
+      height: 31px;
+      background: #1C1D20;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: #F3F4F6;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.08s ease, transform 0.06s ease;
+    }
+    .lk-k:active { background: #363842; transform: scale(0.95); }
+    .lk-k-sub {
+      position: absolute;
+      top: 1px;
+      right: 2.5px;
+      font-size: 7px;
+      color: #717580;
+      font-weight: 600;
+      pointer-events: none;
+    }
+    .lk-k.num { height: 24px; font-size: 11px; background: #16171A; color: #E5E7EB; }
+    .lk-k.fn { background: #151619; color: #D1D5DB; flex: 1.3; font-size: 10px; font-weight: 600; }
+    .lk-k.bksp { flex: 1.5; background: #1C1D20; color: #E5E7EB; }
+    .lk-k.space { flex: 4.2; background: #26282E; color: #9CA3AF; font-size: 10px; font-weight: 500; }
+    .lk-k.enter {
+      flex: 1.75;
+      background: #8BB8F8;
+      color: #0B192C;
+      border-radius: 16px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .lk-k.enter:active { background: #60A5FA; }
+
+    /* In-Place Panel (Tools Hub / Shortcuts / AI / Clipboard / Emoji) */
+    .lk-panel {
+      background: #08080A;
+      padding: 6px 8px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-height: 174px;
+    }
+    .lk-p-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .lk-p-back {
+      background: #1C1D22;
+      color: #E8EAED;
+      border: 1px solid #2E323C;
+      border-radius: 99px;
+      padding: 3px 9px;
+      font-size: 9.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lk-p-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #8AB4F8;
+    }
+    .lk-lang-box {
+      background: #13161B;
+      border: 1px solid #272C36;
+      border-radius: 10px;
+      padding: 5px 7px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .lk-l-from {
+      flex: 1;
+      background: #1D222B;
+      border: 1px solid #333A46;
+      color: #E8EAED;
+      border-radius: 7px;
+      text-align: center;
+      padding: 4px;
+      font-size: 9.5px;
+      font-weight: 700;
+    }
+    .lk-l-swap {
+      width: 28px;
+      background: #1A2230;
+      border: 1px solid #2D3E5A;
+      color: #8AB4F8;
+      border-radius: 7px;
+      text-align: center;
+      padding: 4px 0;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .lk-l-to {
+      flex: 1;
+      background: #17253B;
+      border: 1px solid #3A5B8C;
+      color: #8AB4F8;
+      border-radius: 7px;
+      text-align: center;
+      padding: 4px;
+      font-size: 9.5px;
+      font-weight: 700;
+    }
+    .lk-grid-3x2 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      flex: 1;
+    }
+    .lk-tile {
+      background: #15181E;
+      border: 1px solid #282D37;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+    .lk-tile-lbl { font-size: 9px; font-weight: 700; color: #E8EAED; }
+
+    /* EXACT LinguaKey v1.4.4 Scrollable Quick Shortcuts Panel */
+    .lk-sc-wrap {
+      display: flex;
+      gap: 6px;
+      flex: 1;
+      min-height: 0;
+    }
+    .lk-sc-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .lk-sc-item {
+      background: #15181E;
+      border: 1px solid #282D37;
+      border-radius: 9px;
+      padding: 6px 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+    .lk-sc-k { font-size: 9px; font-weight: 700; color: #FDD663; }
+    .lk-sc-v { font-size: 8.5px; color: #CBD5E1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lk-sc-bar {
+      width: 5px;
+      background: #181B22;
+      border-radius: 99px;
+    }
+    .lk-sc-thumb {
+      width: 5px;
+      height: 46px;
+      background: #8AB4F8;
+      border-radius: 99px;
+      margin-top: 8px;
+    }
+
+    /* Android Bottom Nav Bar */
+    .ph-android-nav {
+      background: #000000;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 38px;
+      color: #D1D5DB;
+    }
+    .nav-sq { width: 9px; height: 9px; border-radius: 2px; background: #D1D5DB; }
+    .nav-ci { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #D1D5DB; }
+    .nav-dn {
+      width: 28px; height: 16px; border-radius: 99px; background: #262930;
+      display: grid; place-items: center; font-size: 8px; color: #E5E7EB;
+    }
+
+    .showcase-caption {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      text-align: center;
+      max-width: 330px;
+    }
+
+    /* Visual Gallery Strip (3 Real-Style Interface Cards) */
+    .gallery-section {
+      padding: 72px 0;
+      background: linear-gradient(180deg, rgba(243, 245, 249, 0.5) 0%, rgba(250, 250, 252, 1) 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .gallery-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .gallery-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .mini-device {
+      background: #090A0D;
+      border-radius: 20px;
+      padding: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #F3F4F6;
+      direction: ltr;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .gallery-card h3 { font-size: 1.04rem; font-weight: 700; }
+    .gallery-card p { font-size: 0.89rem; color: var(--ink-secondary); }
+
+    /* Sections */
+    section { padding: 80px 0; }
+    .section-head {
+      max-width: 640px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+    .section-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    html[dir="rtl"] .section-eyebrow { letter-spacing: 0; text-transform: none; }
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    html[dir="rtl"] .section-head h2 { letter-spacing: 0; line-height: 1.3; }
+    .section-head p { color: var(--ink-secondary); font-size: 1.02rem; }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+    .feature-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .feature-card h3 { font-size: 1.06rem; font-weight: 700; margin-bottom: 8px; }
+    .feature-card p { font-size: 0.92rem; color: var(--ink-secondary); line-height: 1.62; }
+
+    /* Download Section */
+    .download-wrap {
+      background: linear-gradient(145deg, #0D0B14 0%, #161529 52%, #1E1B38 100%);
+      color: #F9FAFB;
+      border-radius: 32px;
+      padding: 52px 48px;
+      box-shadow: var(--shadow-phone);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .download-wrap::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      right: -80px;
+      top: -120px;
+      background: radial-gradient(circle, rgba(86, 149, 253, 0.28), transparent 70%);
+      pointer-events: none;
+    }
+    .download-wrap h2 {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      line-height: 1.18;
+    }
+    .download-wrap p {
+      color: #CBD5E1;
+      font-size: 0.98rem;
+      margin-bottom: 26px;
+      max-width: 500px;
+    }
+    .btn-download-light {
+      background: #FFFFFF;
+      color: #0B0D12;
+      padding: 15px 30px;
+      font-size: 1rem;
+      font-weight: 700;
+      box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+    .btn-download-light:hover { background: #F1F5F9; transform: translateY(-1px); }
+    .apk-specs {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .spec-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .spec-label { color: #94A3B8; }
+    .spec-val { font-weight: 600; color: #FFFFFF; }
+    .sha-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      color: #93C5FD;
+      direction: ltr;
+    }
+    .sha-copy {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Install Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+    .step-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .step-card p { font-size: 0.88rem; color: var(--ink-secondary); }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      text-align: start;
+    }
+    .faq-icon { font-size: 1.2rem; color: var(--ink-muted); transition: transform 0.2s ease; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a {
+      display: none;
+      padding: 0 22px 20px;
+      color: var(--ink-secondary);
+      font-size: 0.93rem;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Support */
+    .support-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .support-card h3 { font-size: 1.28rem; font-weight: 700; margin-bottom: 6px; }
+    .support-card p { color: var(--ink-secondary); max-width: 560px; font-size: 0.95rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 34px 0 42px;
+      color: var(--ink-muted);
+      font-size: 0.86rem;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Post-Download Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 13, 18, 0.56);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 24px;
+      max-width: 480px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: var(--shadow-phone);
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .modal-head h3 { font-size: 1.18rem; font-weight: 800; }
+    .modal-close { width: 32px; height: 32px; border-radius: 50%; background: var(--surface-subtle); display: grid; place-items: center; }
+    .modal-sub { color: var(--ink-secondary); font-size: 0.92rem; margin-bottom: 18px; }
+    .modal-steps { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-bottom: 20px; }
+    .modal-steps li {
+      display: flex; gap: 11px; font-size: 0.9rem; color: var(--ink);
+      background: var(--surface-subtle); padding: 11px 13px; border-radius: 12px;
+    }
+    .modal-step-n {
+      width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff;
+      font-size: 0.75rem; font-weight: 700; display: grid; place-items: center; flex-shrink: 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 120;
+      box-shadow: var(--shadow-md);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 980px) {
+      .hero-grid, .download-wrap, .gallery-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .download-wrap { padding: 36px 26px; }
+    }
+    @media (max-width: 600px) {
+      section, .gallery-section { padding: 56px 0; }
+      .hero { padding: 38px 0 46px; }
+      .features-grid, .steps-grid { grid-template-columns: 1fr; }
+      .phone-frame { width: 100%; max-width: 330px; }
+      .nav-cta-desktop { display: none; }
+    }
+
+    /* 48-Hour Free Trial & License Activation Section */
+    .trial-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 28px;
+      padding: 40px 38px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+      margin-top: 28px;
+    }
+    .trial-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .trial-card h3 {
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+      line-height: 1.22;
+    }
+    .trial-card p {
+      color: var(--ink-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+      line-height: 1.65;
+    }
+    .activation-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .act-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+    .act-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--ink);
+      direction: ltr;
+      text-align: center;
+      letter-spacing: 0.06em;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .act-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.14);
+    }
+    .btn-telegram {
+      background: #229ED9;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      font-size: 0.92rem;
+      width: 100%;
+    }
+    .btn-telegram:hover {
+      background: #1B8BC2;
+      transform: translateY(-1px);
+    }
+    .act-result {
+      display: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 11px 13px;
+      border-radius: 12px;
+      line-height: 1.5;
+    }
+    .act-result.ok { display: block; background: rgba(16, 185, 129, 0.12); color: #047857; border: 1px solid rgba(16, 185, 129, 0.28); }
+    .act-result.err { display: block; background: rgba(239, 68, 68, 0.10); color: #B91C1C; border: 1px solid rgba(239, 68, 68, 0.24); }
+    .act-result.info { display: block; background: rgba(26, 115, 232, 0.10); color: #1D4ED8; border: 1px solid rgba(26, 115, 232, 0.24); }
+    @media (max-width: 980px) {
+      .trial-card { grid-template-columns: 1fr; padding: 28px 22px; }
+    }
+
+    /* Bulletproof Mobile & RTL Overflow Prevention */
+    html, body { max-width: 100%; overflow-x: clip; }
+    .hero-grid > *, .download-wrap > *, .trial-card > *, .gallery-grid > *, .features-grid > *, .steps-grid > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .apk-specs, .sha-box, .activation-box, .mini-device, .support-card {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .spec-row { flex-wrap: wrap; }
+    .spec-val { text-align: end; word-break: break-word; }
+    .spec-val.ltr-val { direction: ltr; unicode-bidi: isolate; }
+    .sha-box { max-width: 100%; overflow: hidden; }
+    .sha-box span {
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    /* Interactive Simulator Styles */
+    .lk-side-pill, .lk-icon-btn, .lk-k, .lk-l-swap, .lk-tile, .lk-sc-item, .lk-p-back, .lk-alt, .sim-quick-chip {
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+    .lk-k:active, .lk-tile:active, .lk-sc-item:active, .lk-side-pill:active, .lk-l-swap:active {
+      transform: scale(0.93);
+      opacity: 0.85;
+    }
+    .sim-hint-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 330px;
+    }
+    .sim-quick-chip {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-secondary);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .sim-quick-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .ph-chat-body {
+      max-height: 222px;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .ph-chat-body::-webkit-scrollbar { display: none; }
+    @keyframes scanPulse {
+      0% { opacity: 0.45; transform: scale(0.985); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .ph-bubble.fresh { animation: scanPulse 0.24s ease; }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 16px; }
+      .download-wrap { padding: 28px 18px; border-radius: 24px; gap: 24px; }
+      .download-wrap h2 { font-size: 1.5rem; }
+      .apk-specs { padding: 16px 14px; }
+      .btn-download-light { width: 100%; padding: 14px 18px; font-size: 0.94rem; }
+      .trial-card { padding: 24px 16px; border-radius: 22px; gap: 22px; }
+      .activation-box { padding: 16px 14px; }
+      .support-card { padding: 24px 18px; }
+      .phone-frame { width: 100%; max-width: 324px; padding: 8px; border-radius: 36px; }
+    }
+
+    @media (max-width: 980px) {
+      .download-wrap, .trial-card {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        overflow: hidden !important;
+      }
+      .download-wrap > *, .trial-card > * {
+        width: 100% !important;
+        min-width: 0 !important;
+      }
+      .btn { white-space: normal !important; text-align: center; }
+    }
+
+    .sim-invite-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, rgba(26, 115, 232, 0.12), rgba(124, 58, 237, 0.12));
+      border: 1px solid rgba(26, 115, 232, 0.25);
+      color: var(--ink);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      max-width: 330px;
+    }
+    .ph-composer-input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #F3F4F6;
+      font-size: 11px;
+      width: 100%;
+      font-family: inherit;
+    }
+    .ph-composer-input::placeholder { color: #8B93A1; }
+    .ph-scan-overlay {
+      position: relative;
+      overflow: hidden;
+    }
+    .ph-scan-overlay.scanning::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(138, 180, 248, 0.22) 50%, transparent 100%);
+      animation: scanSweep 0.36s ease-out;
+      pointer-events: none;
+    }
+    @keyframes scanSweep {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(100%); }
+    }
+    .lk-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      flex: 1;
+      align-content: start;
+      padding-top: 4px;
+    }
+    .lk-emoji-cell {
+      background: #15181E;
+      border-radius: 8px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .lk-emoji-cell:active { transform: scale(0.9); }
+    .lk-ai-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      overflow-y: auto;
+    }
+    .lk-ai-opt {
+      background: #15181E;
+      border: 1px solid #2B3140;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 10px;
+      color: #E5E7EB;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .lk-ai-opt:hover { border-color: #C58AF9; }
+    .lk-ai-tag {
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #C58AF9;
+      background: rgba(197, 138, 249, 0.14);
+      padding: 2px 6px;
+      border-radius: 99px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-backdrop" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand notranslate" translate="no">
+        <svg class="brand-icon" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="navBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0D0B14"/>
+              <stop offset="50%" stop-color="#1E1B38"/>
+              <stop offset="100%" stop-color="#3B1F7A"/>
+            </linearGradient>
+          </defs>
+          <rect width="120" height="120" rx="28" fill="url(#navBg)"/>
+          <rect x="22" y="28" width="76" height="22" rx="7" fill="#5695FD"/>
+          <g fill="#D1D5DB" opacity="0.92">
+            <rect x="22" y="58" width="11" height="11" rx="3"/><rect x="38.25" y="58" width="11" height="11" rx="3"/>
+            <rect x="54.5" y="58" width="11" height="11" rx="3"/><rect x="70.75" y="58" width="11" height="11" rx="3"/>
+            <rect x="87" y="58" width="11" height="11" rx="3"/>
+            <rect x="22" y="74" width="11" height="11" rx="3"/><rect x="38.25" y="74" width="11" height="11" rx="3"/>
+            <rect x="54.5" y="74" width="11" height="11" rx="3"/><rect x="70.75" y="74" width="11" height="11" rx="3"/>
+            <rect x="87" y="74" width="11" height="11" rx="3"/>
+            <rect x="38" y="90" width="44" height="9" rx="4.5" fill="#8AB4F8"/>
+          </g>
+        </svg>
+        <span>LinguaKey</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#preview" data-i18n="nav_preview">Screens</a>
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#download" data-i18n="nav_download">Download</a>
+        <a href="#install" data-i18n="nav_install">Install Guide</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch notranslate" translate="no" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ar">العربية</button>
+          <button class="lang-btn" data-lang="es">ES</button>
+        </div>
+        <a href="#download" class="btn btn-primary btn-sm nav-cta-desktop" data-i18n="nav_cta">Download APK</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge-pill">
+            <span class="badge-dot"></span>
+            <span data-i18n="hero_badge">Version 1.4.4 for Android • Ready to Download</span>
+          </div>
+          <h1 data-i18n="hero_title">Type in your language. Chat across the world.</h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            LinguaKey is a sleek AMOLED Android keyboard with native on-screen chat translation, live typing translation, an in-place Tools & Languages Hub, and built-in AI assistance.
+          </p>
+          <div class="hero-bot-wrap">
+            <a href="https://t.me/LinguaKeySupportBot" target="_blank" rel="noopener noreferrer" class="btn-telegram-hero">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+              <span data-i18n="cta_telegram_hero">Open Official Telegram Bot — Technical Support &amp; Help</span>
+            </a>
+            <div class="hero-support-invite" data-i18n="hero_support_invite">
+              💬 Need help or facing any issue with downloading, installing, or activating? Visit our official Telegram Bot anytime for direct technical support in your language!
+            </div>
+          </div>
+          <div class="hero-cta">
+            <button class="btn btn-primary js-download-trigger">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="cta_download">Download APK (v1.4.4)</span>
+            </button>
+            <a href="#live-simulator" class="btn btn-secondary" data-i18n="cta_try_sim">▶ Try Live Simulator</a>
+            <a href="https://is.gd/Lengkay" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="padding:11px 18px;" data-i18n="cta_full_sim">Full-Screen Demo ↗</a>
+          </div>
+          <div class="hero-meta">
+            <span>✓ <span data-i18n="meta_android">Android 7.0+</span></span>
+            <span>✓ <span data-i18n="meta_size">51.5 MB (ML Kit Edition)</span></span>
+            <span>✓ <span data-i18n="meta_offline">On-device translation support</span></span>
+          </div>
+        </div>
+
+        <!-- Pixel-Accurate Interactive LinguaKey v1.4.4 Phone -->
+        <div class="phone-stage" id="live-simulator">
+          <div class="sim-invite-pill" data-i18n="sim_invite">✨ Interactive Demo — Tap buttons & keys below to test LinguaKey live!</div>
+          <div class="showcase-tabs" role="tablist">
+            <button class="showcase-tab" data-screen="screen" data-i18n="tab_screen">Screen Translate</button>
+            <button class="showcase-tab active" data-screen="live" data-i18n="tab_live">Live Typing</button>
+            <button class="showcase-tab" data-screen="tools" data-i18n="tab_tools">Tools Hub</button>
+            <button class="showcase-tab" data-screen="shortcuts" data-i18n="tab_shortcuts">Shortcuts</button>
+          </div>
+
+          <div class="phone-frame" aria-label="LinguaKey App Interface Preview">
+            <div class="phone-screen" id="phoneScreen"></div>
+          </div>
+
+          <div class="sim-hint-bar" id="simQuickBar" aria-label="Interactive Simulator Actions"></div>
+          <p class="showcase-caption" id="showcaseCaption" data-i18n="cap_screen">
+            Tap the top pill inside the preview to switch between Original and Translated chat bubbles with preserved emojis.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Screen Visual Showcase Strip -->
+    <section id="preview" class="gallery-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow" data-i18n="gal_eyebrow">Real Interface Design</div>
+          <h2 data-i18n="gal_title">Crafted for pure AMOLED clarity.</h2>
+          <p data-i18n="gal_sub">Every toolbar, bubble overlay, and panel is designed to blend naturally into your Android phone without clutter.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <!-- Card 1: Screen Translation -->
+          <div class="gallery-card">
+            <div class="mini-device">
+              <div style="display:flex;justify-content:center;">
+                <span class="lk-float-pill">
+                  <span data-i18n="gal_pill_done">Translated</span>
+                  <span style="background:#1A3A63;color:#8AB4F8;padding:1px 6px;border-radius:99px;">→ EN</span>
+                  <span style="color:#9CA3AF;">↻</span>
+                  <span style="color:#EF4444;">✕</span>
+                </span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:7px;">
+                <div class="ph-bubble in" style="align-self:flex-end;font-size:11px;" data-i18n="gal_m1">My day just started 😅, almost 11am</div>
+                <div class="ph-bubble out" style="align-self:flex-start;font-size:11px;" data-i18n="gal_m2">Sweet dreams 🫶</div>
+              </div>
+              <div class="lk-topbar" style="border-radius:12px;padding:5px 6px;">
+                <div class="lk-side-pill active" style="width:28px;height:24px;font-size:10px;font-weight:700;">文A</div>
+                <div class="lk-center-icons" style="font-size:11px;">⚙ &nbsp; 🖼 &nbsp; ☺ &nbsp; 📋</div>
+                <div class="lk-side-pill" style="width:28px;height:24px;font-size:9px;font-weight:700;">A+</div>
+              </div>
+            </div>
+            <h3 data-i18n="gal_c1_t">Zero-Clutter Bubble Translation</h3>
+            <p data-i18n="gal_c1_d">Matches original dark and light bubble colors, rounded pill corners, and keeps every emoji intact.</p>
+          </div>
+
+          <!-- Card 2: In-Place Tools Hub -->
+          <div class="gallery-card">
+            <div class="mini-device">
+              <div class="lk-lang-box">
+                <div class="lk-l-from" data-i18n="gal_from">From: EN</div>
+                <div class="lk-l-swap">⇄</div>
+                <div class="lk-l-to" data-i18n="gal_to">To: ES</div>
+              </div>
+              <div class="lk-grid-3x2" style="gap:6px;">
+                <div class="lk-tile" style="padding:8px 4px;"><span style="color:#8AB4F8;font-size:12px;">📋</span><span class="lk-tile-lbl" data-i18n="t_clip">Clipboard</span></div>
+                <div class="lk-tile" style="padding:8px 4px;"><span style="color:#81C995;font-size:12px;">🌐</span><span class="lk-tile-lbl" data-i18n="t_tr">Translate</span></div>
+                <div class="lk-tile" style="padding:8px 4px;"><span style="color:#C58AF9;font-size:12px;">✨</span><span class="lk-tile-lbl" data-i18n="t_ai">AI Assistant</span></div>
+                <div class="lk-tile" style="padding:8px 4px;"><span style="color:#FDD663;font-size:12px;">⚡</span><span class="lk-tile-lbl" data-i18n="t_sc">Shortcuts</span></div>
+                <div class="lk-tile" style="padding:8px 4px;"><span style="color:#FF8BCB;font-size:11px;font-weight:800;">GIF</span><span class="lk-tile-lbl" data-i18n="t_gif">GIFs</span></div>
+                <div class="lk-tile" style="padding:8px 4px;"><span style="color:#78D9EC;font-size:12px;">⚙</span><span class="lk-tile-lbl" data-i18n="t_set">Settings</span></div>
+              </div>
+            </div>
+            <h3 data-i18n="gal_c2_t">In-Place Tools & Languages Hub</h3>
+            <p data-i18n="gal_c2_d">Replaces the keyboard cleanly in its exact height — switch languages or launch tools with accidental-tap protection.</p>
+          </div>
+
+          <!-- Card 3: Quick Shortcuts -->
+          <div class="gallery-card">
+            <div class="mini-device">
+              <div class="lk-p-head">
+                <span class="lk-p-back" data-i18n="gal_back">⌨ Keyboard</span>
+                <span class="lk-p-title" data-i18n="gal_sc_t">Quick Shortcuts</span>
+              </div>
+              <div class="lk-sc-wrap" style="min-height:132px;">
+                <div class="lk-sc-grid">
+                  <div class="lk-sc-item"><span class="lk-sc-k">/addr</span><span class="lk-sc-v">42 Oak St</span></div>
+                  <div class="lk-sc-item"><span class="lk-sc-k">/meet</span><span class="lk-sc-v">Free at 5pm</span></div>
+                  <div class="lk-sc-item"><span class="lk-sc-k">/thanks</span><span class="lk-sc-v">Thank you!</span></div>
+                  <div class="lk-sc-item"><span class="lk-sc-k">/link</span><span class="lk-sc-v">linguakey</span></div>
+                  <div class="lk-sc-item"><span class="lk-sc-k">/brb</span><span class="lk-sc-v">Right back</span></div>
+                  <div class="lk-sc-item"><span class="lk-sc-k">/ok</span><span class="lk-sc-v">Got it 👍</span></div>
+                </div>
+                <div class="lk-sc-bar"><div class="lk-sc-thumb"></div></div>
+              </div>
+            </div>
+            <h3 data-i18n="gal_c3_t">Scrollable 3-Column Shortcuts</h3>
+            <p data-i18n="gal_c3_d">Insert saved phrases, addresses, and frequent replies in one tap with a responsive side scrollbar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow" data-i18n="feat_eyebrow">Built for Real Conversations</div>
+          <h2 data-i18n="feat_title">Everything you need, right inside your keyboard.</h2>
+          <p data-i18n="feat_sub">Designed for speed, clarity, and everyday messaging across WhatsApp, Telegram, Instagram, and any Android app.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3 data-i18n="f1_t">Native Screen Translation</h3>
+            <p data-i18n="f1_d">Translate incoming messages directly over chat bubbles with matched bubble colors, rounded contours, and crisp preserved emojis.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
+            </div>
+            <h3 data-i18n="f2_t">Live Typing Translation</h3>
+            <p data-i18n="f2_d">Write naturally in English, Arabic, Spanish, Korean, or Portuguese and watch your message translate in real time with instant phrasing alternatives.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+            </div>
+            <h3 data-i18n="f3_t">In-Place Tools & Languages Hub</h3>
+            <p data-i18n="f3_d">Open Clipboard, Translate, AI Assistant, Shortcuts, GIFs, Settings, and Source ⇄ Target languages directly in the keyboard footprint with zero layout jump.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8L20 10.7l-5.1 3.7 1.9 5.9L12 16.6l-4.8 3.7 1.9-5.9L4 10.7l6.1-1.9z"/></svg>
+            </div>
+            <h3 data-i18n="f4_t">Built-in AI Copilot</h3>
+            <p data-i18n="f4_d">Draft smarter replies and adjust your writing tone right from the keyboard without copying and pasting between apps.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3 data-i18n="f5_t">Quick Shortcuts & Clipboard</h3>
+            <p data-i18n="f5_d">Save frequently used replies, links, and phrases in a scrollable 3-column grid protected against accidental taps, alongside a smart clipboard manager.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3 data-i18n="f6_t">On-Device ML Kit Engine</h3>
+            <p data-i18n="f6_d">Includes on-device text recognition, language detection, and offline translation models for fast, private, everyday use.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download">
+      <div class="container">
+        <div class="download-wrap">
+          <div>
+            <h2 data-i18n="dl_title">Download LinguaKey for Android</h2>
+            <p data-i18n="dl_desc">
+              Get the official full ML Kit release directly. Safe, clean, and ready to install on any Android 7.0+ device.
+            </p>
+            <button class="btn btn-download-light js-download-trigger">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="dl_btn">Download APK — 51.5 MB</span>
+            </button>
+          </div>
+
+          <div class="apk-specs">
+            <div class="spec-row">
+              <span class="spec-label" data-i18n="spec_ver_l">Version</span>
+              <span class="spec-val ltr-val">1.4.4 (ML Kit Full)</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label" data-i18n="spec_size_l">File Size</span>
+              <span class="spec-val ltr-val">51.5 MB</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label" data-i18n="spec_date_l">Last Updated</span>
+              <span class="spec-val" data-i18n="spec_date_v">November 25, 2026</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label" data-i18n="spec_req_l">Compatibility</span>
+              <span class="spec-val ltr-val">Android 7.0+ (ARM64 / ARMv7 / x86_64)</span>
+            </div>
+            <div>
+              <div class="spec-label" style="font-size:0.8rem;margin-bottom:6px;" data-i18n="spec_sha_l">Verified SHA-256 Checksum</div>
+              <div class="sha-box">
+                <span>c0bf4bf6df240e19...81bc358c066c5</span>
+                <button class="sha-copy" id="copyShaBtn" data-i18n="btn_copy">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 48-Hour Free Trial & Real License Activation Section -->
+        <div class="trial-card" id="trial-activation">
+          <div>
+            <div class="trial-badge">⏱ <span data-i18n="tr_badge">48-Hour Full Access</span></div>
+            <h3 data-i18n="tr_title">48-Hour Free Trial</h3>
+            <p data-i18n="tr_p1">Enjoy all LinguaKey features free for 48 hours from your first launch of the app.</p>
+            <p data-i18n="tr_p2">After the trial period ends, you will need an activation key to continue using the app.</p>
+            <p data-i18n="tr_p3">To get an activation key, contact us via our Telegram bot.</p>
+          </div>
+
+          <div class="activation-box">
+            <label class="act-label" for="licenseKeyInput" data-i18n="tr_key_label">Activation Key</label>
+            <input id="licenseKeyInput" class="act-input" type="text" maxlength="24" placeholder="LK-XXXX-XXXX-XXXX-XXXX" autocomplete="off" />
+
+            <label class="act-label" for="deviceIdInput" data-i18n="tr_dev_label">Device ID (Optional — from LinguaKey app)</label>
+            <input id="deviceIdInput" class="act-input" type="text" maxlength="19" placeholder="LK-XXXX-XXXX-XXXX" autocomplete="off" style="font-size:0.86rem;padding:10px 12px;" />
+
+            <button class="btn btn-primary" id="activateKeyBtn" style="width:100%;" data-i18n="tr_btn_activate">Activate App</button>
+
+            <a class="btn btn-telegram" id="telegramSupportBtn" href="https://t.me/LinguaKeySupportBot" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+              <span data-i18n="tr_btn_tg">Get Activation Key via Telegram</span>
+            </a>
+
+            <div class="act-result" id="activationResult" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Installation Guide -->
+    <section id="install">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow" data-i18n="inst_eyebrow">Simple 1-Minute Setup</div>
+          <h2 data-i18n="inst_title">How to install LinguaKey on Android</h2>
+          <p data-i18n="inst_sub">Because you are installing directly from the official website, Android will ask once for permission to install the file.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3 data-i18n="s1_t">Download the APK</h3>
+            <p data-i18n="s1_d">Tap the Download APK button above and wait until the 51.5 MB file finishes downloading.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3 data-i18n="s2_t">Open the file</h3>
+            <p data-i18n="s2_d">Tap the downloaded file in your browser notifications or inside your phone's Downloads folder.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3 data-i18n="s3_t">Allow & Install</h3>
+            <p data-i18n="s3_d">If Android asks, tap Settings, enable "Allow from this source" for your browser, then tap Install.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h3 data-i18n="s4_t">Enable LinguaKey</h3>
+            <p data-i18n="s4_d">Open the LinguaKey app, choose your preferred language, and follow the 2-tap activation screen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow" data-i18n="faq_eyebrow">Questions & Answers</div>
+          <h2 data-i18n="faq_title">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-q">
+              <span data-i18n="q1">Why does Android show a warning when installing an APK?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a" data-i18n="a1">
+              Android always displays a standard security prompt for apps installed outside Google Play. Simply allow installation from your browser once, and verify the SHA-256 checksum shown on this page if you wish.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q">
+              <span data-i18n="q2">Which languages does LinguaKey support?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a" data-i18n="a2">
+              LinguaKey supports live translation and keyboard layouts for English, Arabic, Spanish, Korean, and Portuguese, automatically syncing your keyboard and translation pair with your chosen app language.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q">
+              <span data-i18n="q3">Why is the download size 51.5 MB?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a" data-i18n="a3">
+              This full ML Kit edition bundles on-device text recognition, language identification, and offline translation libraries so screen translation works fast and reliably on your phone.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q">
+              <span data-i18n="q4">How do I update LinguaKey when a new version is released?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a" data-i18n="a4">
+              Just return to this page, download the latest APK, and install it directly over your current version — your settings and saved shortcuts will stay intact.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support -->
+    <section id="support">
+      <div class="container">
+        <div class="support-card">
+          <div>
+            <h3 data-i18n="sup_title">Need help getting started?</h3>
+            <p data-i18n="sup_desc">
+              Review the 4-step installation guide or open LinguaKey Settings on your phone to customize keyboard languages, screen translation, soundpacks, and quick shortcuts.
+            </p>
+          </div>
+          <a href="#install" class="btn btn-secondary" data-i18n="sup_btn">View Setup Guide</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="brand" style="font-size:0.94rem;"><span>LinguaKey</span></div>
+      <div data-i18n="footer_copy">© 2026 LinguaKey. Official Android Distribution Page.</div>
+    </div>
+  </footer>
+
+  <!-- Post-Download Modal -->
+  <div class="modal-backdrop" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle" data-i18n="mod_title">Your download is starting</h3>
+        <button class="modal-close" id="closeModalBtn" aria-label="Close">✕</button>
+      </div>
+      <p class="modal-sub" id="modalSub" data-i18n="mod_sub">
+        Follow these quick steps on your Android phone once the APK finishes downloading:
+      </p>
+      <ol class="modal-steps">
+        <li><span class="modal-step-n">1</span><span data-i18n="ms1">Open <strong>LinguaKey-v1.4.4.apk</strong> from your notification bar or Downloads folder.</span></li>
+        <li><span class="modal-step-n">2</span><span data-i18n="ms2">If prompted, tap <strong>Settings</strong> and toggle <strong>Allow from this source</strong>.</span></li>
+        <li><span class="modal-step-n">3</span><span data-i18n="ms3">Tap <strong>Install</strong> and wait a few seconds.</span></li>
+        <li><span class="modal-step-n">4</span><span data-i18n="ms4">Open <strong>LinguaKey</strong> and complete the 2-step keyboard activation.</span></li>
+      </ol>
+      <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+        <a class="btn btn-secondary btn-sm" id="retryDownloadBtn" href="https://muddy-glade-1df5linguakey-v140.moza333mo.workers.dev/LinguaKey-v1.4.4.apk" data-i18n="mod_retry">Direct Download Link</a>
+        <button class="btn btn-primary btn-sm" id="doneModalBtn" data-i18n="mod_done">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const LINGUAKEY_CONFIG = {
+      version: "1.4.4",
+      fileSize: "51.5 MB",
+      sha256: "c0bf4bf6df240e1969cb0afa53f2e5574f6866d50f620a4c4bd81bc358c066c5",
+      apkDownloadUrl: "https://muddy-glade-1df5linguakey-v140.moza333mo.workers.dev/LinguaKey-v1.4.4.apk",
+      telegramBotUrl: "https://t.me/LinguaKeySupportBot",
+      // Public Cloudflare Worker API URL (no secrets here!)
+      apiBaseUrl: "https://summer-wildflower-efddlinguakey-api.moza333mo.workers.dev"
+    };
+
+    const SVG = {
+      gear: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.1 7.1 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.31.6.22l2.39-.96c.49.38 1.03.7 1.62.94l.36 2.54c.04.24.25.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.09.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>`,
+      img: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M21 15l-5-5L5 21"/></svg>`,
+      emoji: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/></svg>`,
+      clip: `<svg width="13" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2"/></svg>`,
+      globe: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></svg>`,
+      bksp: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>`
+    };
+
+    const I18N = {
+      en: {
+        page_title: "LinguaKey — Smart Translation Keyboard for Android",
+        nav_preview: "Screens",
+        nav_features: "Features",
+        nav_download: "Download",
+        nav_install: "Install Guide",
+        nav_faq: "FAQ",
+        nav_cta: "Download APK",
+        hero_badge: "Version 1.4.4 for Android • Ready to Download",
+        hero_title: "Type in your language. Chat across the world.",
+        hero_lead: "LinguaKey is a sleek AMOLED Android keyboard with native on-screen chat translation, live typing translation, an in-place Tools & Languages Hub, and built-in AI assistance.",
+        cta_telegram_hero: "Open Official Telegram Bot — Technical Support & Help",
+        hero_support_invite: "💬 Need help or facing any issue with downloading, installing, or activating? Visit our official Telegram Bot anytime for direct technical support in your language!",
+        cta_download: "Download APK (v1.4.4)",
+        cta_install: "How to install",
+        cta_try_sim: "▶ Try Live Simulator",
+        cta_full_sim: "Full-Screen Demo ↗",
+        sim_invite: "✨ Try LinguaKey Live — Tap A+, 文A, ⚙ or type directly!",
+        meta_android: "Android 7.0+",
+        meta_size: "51.5 MB (ML Kit Edition)",
+        meta_offline: "On-device translation support",
+        tab_screen: "Screen Translate",
+        tab_live: "Live Typing",
+        tab_tools: "Tools Hub",
+        tab_shortcuts: "Shortcuts",
+        cap_screen: "Tap the top pill inside the preview to switch between Original and Translated chat bubbles with preserved emojis.",
+        cap_live: "Type naturally in your language while LinguaKey translates live above the AMOLED keyboard with alternative phrasings.",
+        cap_tools: "Tap the gear icon to open the in-place Tools & Languages Hub right inside the keyboard footprint.",
+        cap_shortcuts: "Access saved replies and phrases in a smooth 3-column scrollable grid with accidental-tap protection.",
+        gal_eyebrow: "Real Interface Design",
+        gal_title: "Crafted for pure AMOLED clarity.",
+        gal_sub: "Every toolbar, bubble overlay, and panel is designed to blend naturally into your Android phone without clutter.",
+        gal_pill_done: "Translated",
+        gal_m1: "My day just started 😅, almost 11am",
+        gal_m2: "Sweet dreams 🫶",
+        gal_c1_t: "Zero-Clutter Bubble Translation",
+        gal_c1_d: "Matches original dark and light bubble colors, rounded pill corners, and keeps every emoji intact.",
+        gal_from: "From: EN",
+        gal_to: "To: ES",
+        t_clip: "Clipboard", t_tr: "Translate", t_ai: "AI Assistant", t_sc: "Shortcuts", t_gif: "GIFs", t_set: "Settings",
+        gal_c2_t: "In-Place Tools & Languages Hub",
+        gal_c2_d: "Replaces the keyboard cleanly in its exact height — switch languages or launch tools with accidental-tap protection.",
+        gal_back: "⌨ Keyboard",
+        gal_sc_t: "Quick Shortcuts",
+        gal_c3_t: "Scrollable 3-Column Shortcuts",
+        gal_c3_d: "Insert saved phrases, addresses, and frequent replies in one tap with a responsive side scrollbar.",
+        feat_eyebrow: "Built for Real Conversations",
+        feat_title: "Everything you need, right inside your keyboard.",
+        feat_sub: "Designed for speed, clarity, and everyday messaging across WhatsApp, Telegram, Instagram, and any Android app.",
+        f1_t: "Native Screen Translation",
+        f1_d: "Translate incoming messages directly over chat bubbles with matched bubble colors, rounded contours, and crisp preserved emojis.",
+        f2_t: "Live Typing Translation",
+        f2_d: "Write naturally in English, Arabic, Spanish, Korean, or Portuguese and watch your message translate in real time with instant phrasing alternatives.",
+        f3_t: "In-Place Tools & Languages Hub",
+        f3_d: "Open Clipboard, Translate, AI Assistant, Shortcuts, GIFs, Settings, and Source ⇄ Target languages directly in the keyboard footprint with zero layout jump.",
+        f4_t: "Built-in AI Copilot",
+        f4_d: "Draft smarter replies and adjust your writing tone right from the keyboard without copying and pasting between apps.",
+        f5_t: "Quick Shortcuts & Clipboard",
+        f5_d: "Save frequently used replies, links, and phrases in a scrollable 3-column grid protected against accidental taps, alongside a smart clipboard manager.",
+        f6_t: "On-Device ML Kit Engine",
+        f6_d: "Includes on-device text recognition, language detection, and offline translation models for fast, private, everyday use.",
+        dl_title: "Download LinguaKey for Android",
+        dl_desc: "Get the official full ML Kit release directly. Safe, clean, and ready to install on any Android 7.0+ device.",
+        dl_btn: "Download APK — 51.5 MB",
+        spec_ver_l: "Version", spec_size_l: "File Size", spec_date_l: "Last Updated", spec_date_v: "November 25, 2026", spec_req_l: "Compatibility", spec_sha_l: "Verified SHA-256 Checksum", btn_copy: "Copy",
+        inst_eyebrow: "Simple 1-Minute Setup",
+        inst_title: "How to install LinguaKey on Android",
+        inst_sub: "Because you are installing directly from the official website, Android will ask once for permission to install the file.",
+        s1_t: "Download the APK", s1_d: "Tap the Download APK button above and wait until the 51.5 MB file finishes downloading.",
+        s2_t: "Open the file", s2_d: "Tap the downloaded file in your browser notifications or inside your phone's Downloads folder.",
+        s3_t: "Allow & Install", s3_d: "If Android asks, tap Settings, enable \"Allow from this source\" for your browser, then tap Install.",
+        s4_t: "Enable LinguaKey", s4_d: "Open the LinguaKey app, choose your preferred language, and follow the 2-tap activation screen.",
+        faq_eyebrow: "Questions & Answers", faq_title: "Frequently Asked Questions",
+        q1: "Why does Android show a warning when installing an APK?",
+        a1: "Android always displays a standard security prompt for apps installed outside Google Play. Simply allow installation from your browser once, and verify the SHA-256 checksum shown on this page if you wish.",
+        q2: "Which languages does LinguaKey support?",
+        a2: "LinguaKey supports live translation and keyboard layouts for English, Arabic, Spanish, Korean, and Portuguese, automatically syncing your keyboard and translation pair with your chosen app language.",
+        q3: "Why is the download size 51.5 MB?",
+        a3: "This full ML Kit edition bundles on-device text recognition, language identification, and offline translation libraries so screen translation works fast and reliably on your phone.",
+        q4: "How do I update LinguaKey when a new version is released?",
+        a4: "Just return to this page, download the latest APK, and install it directly over your current version — your settings and saved shortcuts will stay intact.",
+        sup_title: "Need help getting started?",
+        sup_desc: "Review the 4-step installation guide or open LinguaKey Settings on your phone to customize keyboard languages, screen translation, soundpacks, and quick shortcuts.",
+        sup_btn: "View Setup Guide",
+        footer_copy: "© 2026 LinguaKey. Official Android Distribution Page.",
+        mod_title: "Your download is starting",
+        mod_sub: "Follow these quick steps on your Android phone once the APK finishes downloading:",
+        mod_preview_note: "Preview Mode: Once you connect your GitHub Release link in the next step, this button will start downloading LinguaKey-v1.4.4.apk automatically.",
+        ms1: "Open <strong>LinguaKey-v1.4.4.apk</strong> from your notification bar or Downloads folder.",
+        ms2: "If prompted, tap <strong>Settings</strong> and toggle <strong>Allow from this source</strong>.",
+        ms3: "Tap <strong>Install</strong> and wait a few seconds.",
+        ms4: "Open <strong>LinguaKey</strong> and complete the 2-step keyboard activation.",
+        mod_retry: "Tap here if download didn't start", mod_done: "Got it",
+        toast_copied: "SHA-256 copied to clipboard", toast_starting: "Starting LinguaKey v1.4.4 APK download...",
+        tr_badge: "48-Hour Full Access",
+        tr_title: "48-Hour Free Trial",
+        tr_p1: "Enjoy all LinguaKey features free for 48 hours from your first launch of the app.",
+        tr_p2: "After the trial period ends, you will need an activation key to continue using the app.",
+        tr_p3: "To get an activation key, contact us via our Telegram bot.",
+        tr_key_label: "Activation Key",
+        tr_dev_label: "Device ID (Optional — from LinguaKey app)",
+        tr_btn_activate: "Activate App",
+        tr_btn_tg: "Get Activation Key via Telegram",
+        tr_checking: "Verifying activation key with server...",
+        tr_err_empty: "Please enter your activation key first.",
+        tr_err_format: "Invalid key format. Example: LK-XXXX-XXXX-XXXX-XXXX",
+        tr_err_not_found: "Activation key not found. Please check your key or contact support on Telegram.",
+        tr_err_expired: "This activation key has expired.",
+        tr_err_revoked: "This activation key has been revoked.",
+        tr_err_limit: "This key has reached its maximum device limit.",
+        tr_err_net: "Could not reach the activation server. Please check your connection and try again.",
+        tr_ok_verified: "Valid activation key! Open LinguaKey on your Android phone and enter this key to complete activation.",
+        tr_ok_bound: "Device activated successfully! Reopen LinguaKey on your phone to enjoy full access." 
+      },
+      ar: {
+        page_title: "LinguaKey — لوحة مفاتيح الترجمة الذكية لأندرويد",
+        nav_preview: "الواجهات",
+        nav_features: "الميزات",
+        nav_download: "التحميل",
+        nav_install: "طريقة التثبيت",
+        nav_faq: "الأسئلة الشائعة",
+        nav_cta: "تحميل APK",
+        hero_badge: "الإصدار 1.4.4 لأندرويد • جاهز للتحميل",
+        hero_title: "اكتب بلغتك. وتواصل مع العالم بلا حواجز.",
+        hero_lead: "LinguaKey لوحة مفاتيح AMOLED أنيقة لأندرويد تجمع ترجمة الشاشة الفورية، الترجمة المباشرة أثناء الكتابة، لوحة الأدوات واللغات المدمجة، والمساعد الذكي.",
+        cta_telegram_hero: "افتح بوت تيليغرام الرسمي — الدعم الفني والمساعدة",
+        hero_support_invite: "💬 واجهت أي مشكلة بالتحميل أو التثبيت أو التفعيل؟ ندعوك لزيارة بوت تيليغرام الرسمي وطلب الدعم الفني مباشرةً، وسيرد عليك فريقنا فوراً بلغتك!",
+        cta_download: "تحميل التطبيق APK (v1.4.4)",
+        cta_install: "طريقة التثبيت",
+        cta_try_sim: "▶ جرّب المحاكي الآن",
+        cta_full_sim: "المحاكي الكامل ↗",
+        sim_invite: "✨ جرّب LinguaKey مباشرة — اضغط A+ أو 文A أو ⚙ أو اكتب الآن!",
+        meta_android: "أندرويد 7.0 فما فوق",
+        meta_size: "51.5 MB (نسخة ML Kit الكاملة)",
+        meta_offline: "دعم الترجمة على الجهاز",
+        tab_screen: "ترجمة الشاشة",
+        tab_live: "الترجمة الفورية",
+        tab_tools: "لوحة الأدوات",
+        tab_shortcuts: "الاختصارات",
+        cap_screen: "اضغط على الشريط العلوي داخل المعاينة للتبديل بين الأصل والترجمة ومشاهدة دقة الحفاظ على الفقاعات والإيموجي.",
+        cap_live: "اكتب بالعربية أو الإنجليزية بشكل طبيعي ليقوم LinguaKey بترجمة رسالتك فوراً فوق لوحة المفاتيح.",
+        cap_tools: "اضغط على أيقونة الترس لفتح لوحة الأدوات واللغات مكان المفاتيح مباشرة بدون أي تغيّر في ارتفاع الشاشة.",
+        cap_shortcuts: "وصول سريع لعباراتك وردودك المحفوظة في شبكة منظّمة من 3 أعمدة مع حماية من اللمس العشوائي.",
+        gal_eyebrow: "تصميم الواجهات الحقيقي",
+        gal_title: "مصمّم لوضوح وأناقة شاشات AMOLED.",
+        gal_sub: "كل شريط أدوات وفقاعة مترجمة ولوحة تحكم مصمّمة لتندمج بسلاسة طبيعية داخل هاتفك دون ازدحام.",
+        gal_pill_done: "تمت الترجمة",
+        gal_m1: "يومي بدأ للتو 😅، قرابة 11 صباحاً",
+        gal_m2: "أحلام سعيدة 🫶",
+        gal_c1_t: "ترجمة فقاعات نظيفة تماماً",
+        gal_c1_d: "تطابق لون الفقاعة الأصلية وزواياها المحدّبة وتحافظ على الإيموجي بوضوح تام.",
+        gal_from: "من: AR",
+        gal_to: "إلى: EN",
+        t_clip: "الحافظة", t_tr: "الترجمة", t_ai: "المساعد الذكي", t_sc: "الاختصارات", t_gif: "صور GIF", t_set: "الإعدادات",
+        gal_c2_t: "لوحة الأدوات واللغات المدمجة",
+        gal_c2_d: "تحل محل المفاتيح بنفس الارتفاع تماماً — بدّل اللغات أو افتح أدواتك مع حماية من اللمس العشوائي.",
+        gal_back: "⌨ العودة للوحة",
+        gal_sc_t: "الاختصارات السريعة",
+        gal_c3_t: "شبكة اختصارات من 3 أعمدة",
+        gal_c3_d: "أدرج ردودك وعباراتك المتكررة بضغطة واحدة مع شريط تمرير جانبي سلس.",
+        feat_eyebrow: "مصمّم للمحادثات الحقيقية",
+        feat_title: "كل ما تحتاجه مدمج داخل لوحة المفاتيح.",
+        feat_sub: "سريع، أنيق، ومصمّم للاستخدام اليومي في واتساب، تيليغرام، إنستغرام، وجميع تطبيقات أندرويد.",
+        f1_t: "ترجمة الشاشة بشكل أصيل",
+        f1_d: "ترجم الرسائل الواردة مباشرة فوق فقاعات الدردشة بنفس لون وشكل الفقاعة مع الحفاظ على الإيموجي بوضوح تام.",
+        f2_t: "ترجمة فورية أثناء الكتابة",
+        f2_d: "اكتب بطبيعتك بالعربية أو الإنجليزية أو الإسبانية أو الكورية أو البرتغالية واحصل على ترجمة فورية مع خيارات بديلة.",
+        f3_t: "لوحة الأدوات واللغات المدمجة",
+        f3_d: "افتح الحافظة والترجمة والمساعد الذكي والاختصارات وGIF والإعدادات وتبديل اللغات مكان المفاتيح مباشرة بسلاسة تامة.",
+        f4_t: "مساعد كتابة بالذكاء الاصطناعي",
+        f4_d: "اكتب ردوداً احترافية وعدّل أسلوب رسائلك مباشرة من داخل الكيبورد دون النسخ واللصق بين التطبيقات.",
+        f5_t: "اختصارات سريعة وحافظة ذكية",
+        f5_d: "احفظ ردودك وروابطك المتكررة في شبكة قابلة للتمرير من 3 أعمدة مع حماية من اللمس العشوائي وحافظة متكاملة.",
+        f6_t: "محرك ML Kit على الجهاز",
+        f6_d: "يضم نماذج التعرف على النصوص وتحديد اللغة والترجمة على الجهاز لأداء سريع وخصوصية أعلى.",
+        dl_title: "حمّل LinguaKey لهواتف أندرويد",
+        dl_desc: "احصل على النسخة الرسمية الكاملة مباشرة. ملف نظيف وآمن وجاهز للتثبيت على جميع هواتف Android 7.0 فما فوق.",
+        dl_btn: "تحميل APK — 51.5 MB",
+        spec_ver_l: "رقم الإصدار", spec_size_l: "حجم الملف", spec_date_l: "آخر تحديث", spec_date_v: "25 نوفمبر 2026", spec_req_l: "التوافق", spec_sha_l: "بصمة التحقق الأمني SHA-256", btn_copy: "نسخ",
+        inst_eyebrow: "إعداد سريع خلال دقيقة",
+        inst_title: "طريقة تثبيت LinguaKey على أندرويد",
+        inst_sub: "لأنك تثبّت التطبيق مباشرة من الموقع الرسمي، سيطلب منك أندرويد الإذن لمرة واحدة فقط.",
+        s1_t: "حمّل ملف APK", s1_d: "اضغط على زر التحميل بالأعلى وانتظر حتى يكتمل تنزيل الملف (51.5 MB).",
+        s2_t: "افتح الملف", s2_d: "اضغط على الملف من شريط الإشعارات أو من مجلد التنزيلات (Downloads) في هاتفك.",
+        s3_t: "اسمح بالتثبيت", s3_d: "إذا ظهرت رسالة أمان، اضغط الإعدادات ثم فعّل «السماح من هذا المصدر» للمتصفح، ثم اضغط تثبيت.",
+        s4_t: "فعّل LinguaKey", s4_d: "افتح التطبيق، اختر لغتك المفضلة، واتبع خطوتين سريعتين لتفعيل لوحة المفاتيح.",
+        faq_eyebrow: "إجابات سريعة", faq_title: "الأسئلة الشائعة",
+        q1: "لماذا يعرض أندرويد تنبيهاً عند تثبيت ملف APK؟",
+        a1: "يعرض نظام أندرويد هذا التنبيه تلقائياً لأي تطبيق يُثبّت من خارج متجر Google Play. يكفي تفعيل السماح لمرة واحدة فقط، ويمكنك التحقق من بصمة SHA-256 المعروضة في هذه الصفحة.",
+        q2: "ما هي اللغات التي يدعمها LinguaKey؟",
+        a2: "يدعم LinguaKey لوحات المفاتيح والترجمة الفورية للعربية والإنجليزية والإسبانية والكورية والبرتغالية، مع مزامنة تلقائية للغات اللوحة والترجمة حسب لغة التطبيق المختارة.",
+        q3: "لماذا يبلغ حجم التطبيق 51.5 MB؟",
+        a3: "لأن هذه النسخة الكاملة تضم محرك ML Kit للتعرف الذكي على النصوص وتحديد اللغة والترجمة على الجهاز لضمان سرعة واستقرار ترجمة الشاشة.",
+        q4: "كيف أحدّث التطبيق عند صدور إصدار جديد؟",
+        a4: "فقط عد إلى هذه الصفحة وحمّل الإصدار الأحدث وثبّته فوق النسخة الحالية دون حذفها، وستبقى جميع إعداداتك واختصاراتك محفوظة.",
+        sup_title: "تحتاج مساعدة في البدء؟",
+        sup_desc: "راجع خطوات التثبيت الأربع بالأعلى أو افتح إعدادات LinguaKey من داخل هاتفك لتخصيص اللغات وترجمة الشاشة والأصوات والاختصارات.",
+        sup_btn: "عرض دليل التثبيت",
+        footer_copy: "© 2026 LinguaKey. الصفحة الرسمية لتحميل التطبيق لأندرويد.",
+        mod_title: "بدأ تحميل التطبيق الآن",
+        mod_sub: "اتبع هذه الخطوات البسيطة على هاتفك بمجرد اكتمال التنزيل:",
+        mod_preview_note: "وضع المعاينة: بمجرد ربط رابط التحميل المباشر في الخطوة القادمة، سيبدأ هذا الزر بتنزيل LinguaKey-v1.4.4.apk تلقائياً.",
+        ms1: "افتح ملف <strong>LinguaKey-v1.4.4.apk</strong> من شريط الإشعارات أو مجلد التنزيلات.",
+        ms2: "إذا طُلب منك، اضغط <strong>الإعدادات</strong> ثم فعّل <strong>السماح من هذا المصدر</strong>.",
+        ms3: "اضغط <strong>تثبيت (Install)</strong> وانتظر ثوانٍ قليلة.",
+        ms4: "افتح تطبيق <strong>LinguaKey</strong> وأكمل خطوتي تفعيل لوحة المفاتيح.",
+        mod_retry: "اضغط هنا للتحميل المباشر", mod_done: "حسناً، فهمت",
+        toast_copied: "تم نسخ بصمة SHA-256 بنجاح", toast_starting: "جارٍ بدء تحميل LinguaKey v1.4.4...",
+        tr_badge: "تجربة كاملة لمدة 48 ساعة",
+        tr_title: "التجربة المجانية لمدة 48 ساعة",
+        tr_p1: "استمتع بجميع ميزات LinguaKey مجاناً لمدة 48 ساعة من أول تشغيل للتطبيق.",
+        tr_p2: "بعد انتهاء الفترة التجريبية، ستحتاج إلى مفتاح تفعيل لمتابعة استخدام التطبيق.",
+        tr_p3: "للحصول على مفتاح التفعيل، تواصل معنا عبر بوت Telegram.",
+        tr_key_label: "مفتاح التفعيل",
+        tr_dev_label: "معرّف الجهاز (اختياري — من داخل تطبيق LinguaKey)",
+        tr_btn_activate: "تفعيل التطبيق",
+        tr_btn_tg: "الحصول على مفتاح التفعيل عبر Telegram",
+        tr_checking: "جارٍ التحقق من مفتاح التفعيل عبر الخادم...",
+        tr_err_empty: "يرجى إدخال مفتاح التفعيل أولاً.",
+        tr_err_format: "صيغة المفتاح غير صحيحة. مثال: LK-XXXX-XXXX-XXXX-XXXX",
+        tr_err_not_found: "مفتاح التفعيل غير موجود. تأكد من المفتاح أو تواصل معنا عبر بوت Telegram.",
+        tr_err_expired: "مفتاح التفعيل هذا منتهي الصلاحية.",
+        tr_err_revoked: "تم إلغاء مفتاح التفعيل هذا.",
+        tr_err_limit: "تم استخدام هذا المفتاح على الحد الأقصى المسموح من الأجهزة.",
+        tr_err_net: "تعذّر الاتصال بخادم التفعيل حالياً. تأكد من اتصالك وحاول مجدداً.",
+        tr_ok_verified: "مفتاح التفعيل صحيح وفعال! افتح تطبيق LinguaKey على هاتفك وأدخل هذا المفتاح لإتمام التفعيل.",
+        tr_ok_bound: "تم تفعيل جهازك بنجاح! أعد فتح تطبيق LinguaKey على هاتفك للاستمتاع بجميع الميزات." 
+      },
+      es: {
+        page_title: "LinguaKey — Teclado Inteligente de Traducción para Android",
+        nav_preview: "Pantallas",
+        nav_features: "Funciones",
+        nav_download: "Descargar",
+        nav_install: "Instalación",
+        nav_faq: "Preguntas",
+        nav_cta: "Descargar APK",
+        hero_badge: "Versión 1.4.4 para Android • Listo para descargar",
+        hero_title: "Escribe en tu idioma. Chatea con todo el mundo.",
+        hero_lead: "LinguaKey es un teclado AMOLED para Android con traducción nativa en pantalla, traducción en vivo al escribir, panel integrado de herramientas y asistente de IA.",
+        cta_telegram_hero: "Abrir Bot Oficial de Telegram — Soporte Técnico 24/7",
+        hero_support_invite: "💬 ¿Tienes algún problema al descargar, instalar o activar la app? Visita nuestro Bot oficial de Telegram y solicita soporte técnico directo — ¡te respondemos en tu idioma!",
+        cta_download: "Descargar APK (v1.4.4)",
+        cta_install: "Cómo instalar",
+        cta_try_sim: "▶ Probar Simulador",
+        cta_full_sim: "Demo Completa ↗",
+        sim_invite: "✨ Prueba LinguaKey en vivo — ¡Pulsa A+, 文A, ⚙ o escribe!",
+        meta_android: "Android 7.0+",
+        meta_size: "51.5 MB (Edición ML Kit)",
+        meta_offline: "Traducción en el dispositivo",
+        tab_screen: "Traducir Pantalla",
+        tab_live: "En Vivo",
+        tab_tools: "Herramientas",
+        tab_shortcuts: "Atajos",
+        cap_screen: "Pulsa la barra superior de la vista previa para alternar entre Original y Traducido conservando cada emoji.",
+        cap_live: "Escribe naturalmente en tu idioma mientras LinguaKey traduce en vivo sobre el teclado AMOLED.",
+        cap_tools: "Pulsa el icono de ajustes para abrir el panel de Herramientas e Idiomas en el mismo espacio del teclado.",
+        cap_shortcuts: "Accede a respuestas rápidas en una cuadrícula desplazable de 3 columnas con protección contra toques accidentales.",
+        gal_eyebrow: "Diseño de Interfaz Real",
+        gal_title: "Diseñado para pureza AMOLED.",
+        gal_sub: "Cada barra, burbuja traducida y panel se integra con naturalidad en tu Android sin saturación visual.",
+        gal_pill_done: "Traducido",
+        gal_m1: "Mi día acaba de empezar 😅, casi las 11am",
+        gal_m2: "Dulces sueños 🫶",
+        gal_c1_t: "Traducción limpia sobre burbujas",
+        gal_c1_d: "Iguala colores, bordes redondeados y mantiene todos los emojis intactos.",
+        gal_from: "De: ES",
+        gal_to: "A: EN",
+        t_clip: "Portapapeles", t_tr: "Traducir", t_ai: "Asistente IA", t_sc: "Atajos", t_gif: "GIFs", t_set: "Ajustes",
+        gal_c2_t: "Panel integrado de herramientas",
+        gal_c2_d: "Reemplaza el teclado en su altura exacta — cambia idiomas o abre herramientas sin toques accidentales.",
+        gal_back: "⌨ Teclado",
+        gal_sc_t: "Atajos Rápidos",
+        gal_c3_t: "Atajos en 3 columnas",
+        gal_c3_d: "Inserta respuestas y frases frecuentes con un toque y barra lateral fluida.",
+        feat_eyebrow: "Hecho para conversaciones reales",
+        feat_title: "Todo lo que necesitas, directo en tu teclado.",
+        feat_sub: "Diseñado para velocidad y claridad diaria en WhatsApp, Telegram, Instagram y cualquier app de Android.",
+        f1_t: "Traducción nativa en pantalla",
+        f1_d: "Traduce mensajes entrantes sobre cada burbuja manteniendo colores, bordes redondeados y emojis nítidos.",
+        f2_t: "Traducción en vivo al escribir",
+        f2_d: "Escribe en inglés, árabe, español, coreano o portugués y traduce en tiempo real con alternativas instantáneas.",
+        f3_t: "Panel integrado de herramientas",
+        f3_d: "Abre Portapapeles, Traductor, Asistente IA, Atajos, GIFs, Ajustes e idiomas sin alterar el tamaño del chat.",
+        f4_t: "Asistente de IA integrado",
+        f4_d: "Redacta respuestas más claras y ajusta el tono directamente desde el teclado sin copiar ni pegar.",
+        f5_t: "Atajos rápidos y portapapeles",
+        f5_d: "Guarda respuestas y enlaces frecuentes en una cuadrícula de 3 columnas con protección contra toques accidentales.",
+        f6_t: "Motor ML Kit en el dispositivo",
+        f6_d: "Incluye reconocimiento de texto, detección de idioma y modelos offline para un uso rápido y privado.",
+        dl_title: "Descarga LinguaKey para Android",
+        dl_desc: "Obtén la edición oficial completa de ML Kit directamente. Segura, limpia y lista para Android 7.0+.",
+        dl_btn: "Descargar APK — 51.5 MB",
+        spec_ver_l: "Versión", spec_size_l: "Tamaño", spec_date_l: "Última actualización", spec_date_v: "25 de noviembre de 2026", spec_req_l: "Compatibilidad", spec_sha_l: "Suma de verificación SHA-256", btn_copy: "Copiar",
+        inst_eyebrow: "Configuración en 1 minuto",
+        inst_title: "Cómo instalar LinguaKey en Android",
+        inst_sub: "Al instalar directamente desde el sitio oficial, Android te pedirá permiso una sola vez.",
+        s1_t: "Descarga el APK", s1_d: "Pulsa el botón Descargar APK arriba y espera a que finalice el archivo de 51.5 MB.",
+        s2_t: "Abre el archivo", s2_d: "Toca el archivo descargado en tus notificaciones o en la carpeta Descargas de tu teléfono.",
+        s3_t: "Permite e instala", s3_d: "Si Android lo solicita, pulsa Ajustes, activa «Permitir desde esta fuente» y luego pulsa Instalar.",
+        s4_t: "Activa LinguaKey", s4_d: "Abre LinguaKey, elige tu idioma y completa la activación del teclado en 2 pasos.",
+        faq_eyebrow: "Preguntas y respuestas", faq_title: "Preguntas Frecuentes",
+        q1: "¿Por qué Android muestra un aviso al instalar un APK?",
+        a1: "Android muestra un aviso estándar para cualquier app fuera de Google Play. Solo permite la instalación una vez y verifica el SHA-256 si lo deseas.",
+        q2: "¿Qué idiomas admite LinguaKey?",
+        a2: "LinguaKey admite teclados y traducción en vivo para inglés, árabe, español, coreano y portugués, sincronizando automáticamente los idiomas con tu configuración.",
+        q3: "¿Por qué pesa 51.5 MB el archivo?",
+        a3: "Esta edición completa incluye modelos ML Kit de reconocimiento de texto, detección de idioma y traducción en el dispositivo.",
+        q4: "¿Cómo actualizo LinguaKey cuando salga una nueva versión?",
+        a4: "Vuelve a esta página, descarga el nuevo APK e instálalo sobre la versión actual; tus ajustes y atajos se mantendrán.",
+        sup_title: "¿Necesitas ayuda para empezar?",
+        sup_desc: "Consulta la guía de 4 pasos o abre Ajustes de LinguaKey en tu teléfono para personalizar idiomas, sonidos y atajos.",
+        sup_btn: "Ver guía de instalación",
+        footer_copy: "© 2026 LinguaKey. Página oficial de distribución para Android.",
+        mod_title: "Tu descarga está comenzando",
+        mod_sub: "Sigue estos sencillos pasos en tu teléfono Android cuando termine la descarga:",
+        mod_preview_note: "Modo vista previa: Al conectar el enlace directo en el siguiente paso, este botón descargará LinguaKey-v1.4.4.apk automáticamente.",
+        ms1: "Abre <strong>LinguaKey-v1.4.4.apk</strong> desde notificaciones o la carpeta Descargas.",
+        ms2: "Si se solicita, pulsa <strong>Ajustes</strong> y activa <strong>Permitir desde esta fuente</strong>.",
+        ms3: "Pulsa <strong>Instalar</strong> y espera unos segundos.",
+        ms4: "Abre <strong>LinguaKey</strong> y completa la activación en 2 pasos.",
+        mod_retry: "Pulsa aquí si no inicia", mod_done: "Entendido",
+        toast_copied: "SHA-256 copiado al portapapeles", toast_starting: "Iniciando descarga de LinguaKey v1.4.4...",
+        tr_badge: "Acceso completo por 48 horas",
+        tr_title: "Prueba Gratuita de 48 Horas",
+        tr_p1: "Disfruta de todas las funciones de LinguaKey gratis durante 48 horas desde el primer inicio.",
+        tr_p2: "Después del período de prueba, necesitarás una clave de activación para continuar usando la app.",
+        tr_p3: "Para obtener una clave de activación, contáctanos a través de nuestro bot de Telegram.",
+        tr_key_label: "Clave de Activación",
+        tr_dev_label: "ID del Dispositivo (Opcional — desde la app LinguaKey)",
+        tr_btn_activate: "Activar App",
+        tr_btn_tg: "Obtener Clave por Telegram",
+        tr_checking: "Verificando clave de activación en el servidor...",
+        tr_err_empty: "Por favor, ingresa tu clave de activación primero.",
+        tr_err_format: "Formato inválido. Ejemplo: LK-XXXX-XXXX-XXXX-XXXX",
+        tr_err_not_found: "Clave no encontrada. Revisa el código o contáctanos en Telegram.",
+        tr_err_expired: "Esta clave de activación ha expirado.",
+        tr_err_revoked: "Esta clave de activación ha sido revocada.",
+        tr_err_limit: "Esta clave alcanzó el límite máximo de dispositivos.",
+        tr_err_net: "No se pudo conectar con el servidor de activación. Inténtalo de nuevo.",
+        tr_ok_verified: "¡Clave válida y activa! Abre LinguaKey en tu teléfono Android e ingrésala para activar.",
+        tr_ok_bound: "¡Dispositivo activado con éxito! Vuelve a abrir LinguaKey en tu teléfono." 
+      }
+    };
+
+    let currentLang = "en";
+    let currentScreen = "live"; // Default to live real-feel interactive mode
+    let screenTranslated = false; // Toggle with A+ button to feel instant screen translation!
+    let liveTranslateOn = true; // Matches bright blue 文A button in image_a6daba.png!
+    let simKbdLang = "ar"; // Matches Arabic keyboard in image_a6daba.png (switchable via 🌐)
+    let simSymbolsMode = false;
+    let simPair = { src: "AR", tgt: "EN" };
+    let simDraft = "";
+    let simTranslatedText = "";
+    let simAlts = [];
+    let simTranslatingNow = false;
+    let simScanning = false;
+    let simReqSeq = 0;
+    let simDebounceTimer = null;
+    const simTransCache = new Map();
+
+    // Real chat messages straight from the user's live screenshots (María 🇪🇸)
+    let simChat = [
+      {
+        side: "out",
+        orig: "What about u",
+        tr: { ar: "ماذا عنك؟", es: "¿Y tú?", en: "What about u", fr: "Et toi ?", tr: "Ya sen?" },
+        time: ""
+      },
+      {
+        side: "in",
+        orig: "My day has just started 😅, it's almost 11am",
+        tr: {
+          ar: "يومي بدأ للتو 😅، الساعة قاربت 11 صباحاً",
+          es: "Mi día acaba de empezar 😅, son casi las 11am",
+          en: "My day has just started 😅, it's almost 11am",
+          fr: "Ma journée vient de commencer 😅, il est presque 11h",
+          tr: "Günüm yeni başladı 😅, saat neredeyse 11"
+        },
+        divider: "أمس 17:55"
+      },
+      {
+        side: "in",
+        orig: "Sweet dreams 🫶",
+        tr: {
+          ar: "أحلام سعيدة 🫶",
+          es: "Dulces sueños 🫶",
+          en: "Sweet dreams 🫶",
+          fr: "Fais de beaux rêves 🫶",
+          tr: "Tatlı rüyalar 🫶"
+        },
+        divider: "أمس 19:06"
+      },
+      {
+        side: "out",
+        orig: "And you",
+        tr: { ar: "وأنتِ؟", es: "¿Y tú?", en: "And you", fr: "Et toi ?", tr: "Ya sen?" },
+        divider: "أمس 19:41"
+      },
+      {
+        side: "in",
+        orig: "I still have some time left, I'm in class 😂🥲",
+        tr: {
+          ar: "لا يزال لدي بعض الوقت، أنا في الصف 😂🥲",
+          es: "Todavía me queda algo de tiempo, estoy en clase 😂🥲",
+          en: "I still have some time left, I'm in class 😂🥲",
+          fr: "Il me reste encore du temps, je suis en cours 😂🥲",
+          tr: "Hâlâ biraz vaktim var, dersteyim 😂🥲"
+        },
+        divider: ""
+      }
+    ];
+
+    const AUTO_REPLIES = [
+      {
+        orig: "Haha sounds great! What are your plans for tonight? 😊",
+        tr: {
+          ar: "هاها يبدو رائعاً! ما خططك لهذه الليلة؟ 😊",
+          es: "¡Jaja suena genial! ¿Qué planes tienes para hoy? 😊",
+          en: "Haha sounds great! What are your plans for tonight? 😊",
+          fr: "Haha super ! Tu fais quoi ce soir ? 😊",
+          tr: "Haha harika! Bu akşam planın ne? 😊"
+        }
+      },
+      {
+        orig: "Really? Tell me more about it! 🫶",
+        tr: {
+          ar: "حقاً؟ أخبرني المزيد عن ذلك! 🫶",
+          es: "¿En serio? ¡Cuéntame más! 🫶",
+          en: "Really? Tell me more about it! 🫶",
+          fr: "Vraiment ? Raconte-moi plus ! 🫶",
+          tr: "Gerçekten mi? Bana daha fazla anlat! 🫶"
+        }
+      },
+      {
+        orig: "Awesome, see you at 5pm for coffee ☕✨",
+        tr: {
+          ar: "رائع، أراك الساعة 5 للقهوة ☕✨",
+          es: "¡Genial, nos vemos a las 5 para un café ☕✨",
+          en: "Awesome, see you at 5pm for coffee ☕✨",
+          fr: "Génial, on se voit à 17h pour un café ☕✨",
+          tr: "Harika, saat 5'te kahve için görüşürüz ☕✨"
+        }
+      }
+    ];
+    let autoReplyIdx = 0;
+
+    // Tier 1: Rich Instant 0ms Local Phrase Dictionary (Syrian/Levantine + MSA Arabic, EN, ES, FR, TR)
+    const PHRASE_DICT = [
+      { keys: ["مرحبا", "مرحباً", "اهلا", "أهلاً", "هلا", "السلام عليكم", "hello", "hi", "hey", "hola"], en: "Hello!", ar: "مرحباً!", es: "¡Hola!", fr: "Bonjour !", tr: "Merhaba!", alts: { en: ["Hey there!", "Hi!"], es: ["¡Hey!", "¡Buenas!"], ar: ["أهلاً!", "هلا!"] } },
+      { keys: ["مرحبا كيف حالك", "كيف حالك", "كيفك", "شلونك", "شو اخبارك", "شو أخبارك", "كيفك اليوم", "how are you", "how are you doing", "como estas", "¿cómo estás?"], en: "How are you doing?", ar: "كيف حالك؟", es: "¿Cómo estás?", fr: "Comment ça va ?", tr: "Nasılsın?", alts: { en: ["How's it going?", "How are you today?"], es: ["¿Qué tal?", "¿Cómo te va?"], ar: ["كيف أمورك؟", "شو أخبارك؟"] } },
+      { keys: ["صباح الخير", "صباح النور", "يسعد صباحك", "good morning", "morning", "buenos dias", "buenos días"], en: "Good morning ☀️", ar: "صباح الخير ☀️", es: "¡Buenos días! ☀️", fr: "Bonjour ☀️", tr: "Günaydın ☀️", alts: { en: ["Morning! ☀️", "Have a great morning"], es: ["¡Buen día! ☀️"] } },
+      { keys: ["مساء الخير", "مساء النور", "good evening", "buenas tardes"], en: "Good evening 🌆", ar: "مساء الخير 🌆", es: "¡Buenas tardes! 🌆", fr: "Bonsoir 🌆", tr: "İyi akşamlar 🌆", alts: { en: ["Evening!"], es: ["¡Buenas noches!"] } },
+      { keys: ["تصبح على خير", "أحلام سعيدة", "احلام سعيدة", "good night", "sweet dreams", "buenas noches", "dulces sueños"], en: "Sweet dreams 🫶", ar: "أحلام سعيدة 🫶", es: "Dulces sueños 🫶", fr: "Bonne nuit 🫶", tr: "İyi geceler 🫶", alts: { en: ["Good night 🌙", "Sleep well 🫶"], es: ["Buenas noches 🌙"] } },
+      { keys: ["أنا بخير", "انا بخير", "أنا منيح", "انا منيح", "الحمد لله", "تمام", "بخير شكرا", "i am fine", "i'm good", "im good", "estoy bien"], en: "I'm doing great, thanks!", ar: "أنا بخير، شكراً!", es: "¡Estoy muy bien, gracias!", fr: "Je vais très bien, merci !", tr: "İyiyim, teşekkürler!", alts: { en: ["All good!", "Doing well!"], es: ["Todo bien, gracias"] } },
+      { keys: ["شكراً", "شكرا", "شكراً جزيلاً", "شكرا جزيلا", "مشكور", "يعطيك العافية", "thank you", "thanks", "thanks a lot", "gracias", "muchas gracias"], en: "Thank you so much! 🙏", ar: "شكراً جزيلاً! 🙏", es: "¡Muchas gracias! 🙏", fr: "Merci beaucoup ! 🙏", tr: "Çok teşekkür ederim! 🙏", alts: { en: ["Thanks a lot! 🙏", "Really appreciate it!"], es: ["¡Mil gracias! 🙏"] } },
+      { keys: ["أنا في الطريق", "انا في الطريق", "أنا في الطريق الآن", "أنا بالطريق", "قربت أوصل", "on my way", "i'm on my way", "voy en camino", "ya voy en camino"], en: "I'm on my way now 🚗", ar: "أنا في الطريق الآن 🚗", es: "Ya voy en camino 🚗", fr: "J'arrive bientôt 🚗", tr: "Yoldayım 🚗", alts: { en: ["Almost there! 🚗", "Heading over now"], es: ["¡Ya casi llego! 🚗"] } },
+      { keys: ["أراك الساعة 5 للقهوة", "اراك الساعة 5 للقهوة", "نلتقي الساعة 5", "see you at 5pm for coffee", "see you at 5", "nos vemos a las 5"], en: "See you at 5pm for coffee ☕", ar: "أراك الساعة 5 للقهوة ☕", es: "Nos vemos a las 5 para un café ☕", fr: "On se voit à 17h pour un café ☕", tr: "Saat 5'te kahve için görüşürüz ☕", alts: { en: ["Coffee at 5pm? ☕", "Let's meet at 5 ☕"], es: ["¿Café a las 5? ☕"] } },
+      { keys: ["وينك", "أين أنت", "اين انت", "where are you", "donde estas", "¿dónde estás?"], en: "Where are you right now?", ar: "أين أنت الآن؟", es: "¿Dónde estás ahora?", fr: "Où es-tu ?", tr: "Neredesin?", alts: { en: ["Where you at?"], es: ["¿Dónde andas?"] } },
+      { keys: ["شو عم تعمل", "ماذا تفعل", "ماذا تفعل الآن", "what are you doing", "wyd", "que haces", "¿qué haces?"], en: "What are you doing right now?", ar: "ماذا تفعل الآن؟", es: "¿Qué estás haciendo ahora?", fr: "Tu fais quoi là ?", tr: "Ne yapıyorsun?", alts: { en: ["What are you up to?", "Wyd rn?"], es: ["¿En qué andas?"] } },
+      { keys: ["أحب هذا التطبيق", "احب هذا التطبيق", "التطبيق رائع", "i love this app", "me encanta esta app"], en: "I love this app! ✨", ar: "أحب هذا التطبيق! ✨", es: "¡Me encanta esta app! ✨", fr: "J'adore cette appli ! ✨", tr: "Bu uygulamayı çok sevdim! ✨", alts: { en: ["This app is amazing! ✨", "So fast and smooth!"] } },
+      { keys: ["اشتقتلك", "اشتقت لك", "i miss you", "te extraño"], en: "I miss you 🫶", ar: "اشتقت لك 🫶", es: "Te extraño 🫶", fr: "Tu me manques 🫶", tr: "Seni özledim 🫶", alts: { en: ["Miss you so much!"] } },
+      { keys: ["أراك غداً", "اراك غدا", "بشوفك بكرا", "see you tomorrow", "hasta mañana"], en: "See you tomorrow!", ar: "أراك غداً!", es: "¡Hasta mañana!", fr: "À demain !", tr: "Yarın görüşürüz!", alts: { en: ["Catch you tomorrow!"] } },
+      { keys: ["موافق", "حسناً", "حسنا", "ماشي", "تمام موافق", "sounds good", "ok", "okay", "vale", "de acuerdo"], en: "Sounds good!", ar: "موافق، رائع!", es: "¡Me parece bien!", fr: "Ça marche !", tr: "Harika, tamam!", alts: { en: ["Deal!", "Perfect!"] } },
+      { keys: ["انتظرني قليلاً", "انتظرني", "استناني", "wait for me", "esperame", "espérame"], en: "Wait for me a second!", ar: "انتظرني قليلاً!", es: "¡Espérame un segundo!", fr: "Attends-moi une seconde !", tr: "Beni biraz bekle!", alts: { en: ["Hold on a sec!"] } },
+      { keys: ["أنا مشغول الآن", "انا مشغول الان", "مشغول شوي", "i'm busy right now", "im busy", "estoy ocupado"], en: "I'm a bit busy right now, I'll text you soon", ar: "أنا مشغول قليلاً الآن، سأراسلك قريباً", es: "Estoy un poco ocupado ahora, te escribo pronto", fr: "Je suis occupé là, je t'écris bientôt", tr: "Şu an biraz meşgulüm, birazdan yazarım", alts: { en: ["Busy rn, brb!"] } }
+    ];
+
+    const WORD_DICT = {
+      "hello": { ar: "مرحباً", es: "Hola", fr: "Bonjour", tr: "Merhaba" },
+      "hi": { ar: "أهلاً", es: "Hola", fr: "Salut", tr: "Selam" },
+      "how": { ar: "كيف", es: "cómo", fr: "comment", tr: "nasıl" },
+      "are": { ar: "", es: "estás", fr: "es", tr: "" },
+      "you": { ar: "أنت", es: "tú", fr: "tu", tr: "sen" },
+      "good": { ar: "جيد", es: "bien", fr: "bien", tr: "iyi" },
+      "great": { ar: "رائع", es: "genial", fr: "super", tr: "harika" },
+      "thanks": { ar: "شكراً", es: "gracias", fr: "merci", tr: "teşekkürler" },
+      "thank": { ar: "شكراً", es: "gracias", fr: "merci", tr: "teşekkür" },
+      "morning": { ar: "صباح", es: "días", fr: "matin", tr: "sabah" },
+      "night": { ar: "مساء", es: "noches", fr: "nuit", tr: "gece" },
+      "yes": { ar: "نعم", es: "sí", fr: "oui", tr: "evet" },
+      "no": { ar: "لا", es: "no", fr: "non", tr: "hayır" },
+      "coffee": { ar: "قهوة", es: "café", fr: "café", tr: "kahve" },
+      "love": { ar: "أحب", es: "amo", fr: "aime", tr: "seviyorum" },
+      "please": { ar: "من فضلك", es: "por favor", fr: "s'il te plaît", tr: "lütfen" },
+      "sorry": { ar: "آسف", es: "perdón", fr: "désolé", tr: "özür dilerim" },
+      "wait": { ar: "انتظر", es: "espera", fr: "attends", tr: "bekle" },
+      "today": { ar: "اليوم", es: "hoy", fr: "aujourd'hui", tr: "bugün" },
+      "tomorrow": { ar: "غداً", es: "mañana", fr: "demain", tr: "yarın" },
+      "now": { ar: "الآن", es: "ahora", fr: "maintenant", tr: "şimdi" },
+      "مرحبا": { en: "Hello", es: "Hola", fr: "Bonjour", tr: "Merhaba" },
+      "مرحباً": { en: "Hello", es: "Hola", fr: "Bonjour", tr: "Merhaba" },
+      "اهلا": { en: "Hi", es: "Hola", fr: "Salut", tr: "Selam" },
+      "أهلاً": { en: "Hi", es: "Hola", fr: "Salut", tr: "Selam" },
+      "كيف": { en: "how", es: "cómo", fr: "comment", tr: "nasıl" },
+      "كيفك": { en: "how are you", es: "cómo estás", fr: "comment ça va", tr: "nasılsın" },
+      "حالك": { en: "are you", es: "estás", fr: "vas-tu", tr: "nasılsın" },
+      "انا": { en: "I", es: "yo", fr: "je", tr: "ben" },
+      "أنا": { en: "I", es: "yo", fr: "je", tr: "ben" },
+      "انت": { en: "you", es: "tú", fr: "tu", tr: "sen" },
+      "أنت": { en: "you", es: "tú", fr: "tu", tr: "sen" },
+      "بخير": { en: "fine", es: "bien", fr: "bien", tr: "iyiyim" },
+      "منيح": { en: "good", es: "bien", fr: "bien", tr: "iyiyim" },
+      "شكرا": { en: "thanks", es: "gracias", fr: "merci", tr: "teşekkürler" },
+      "شكراً": { en: "thanks", es: "gracias", fr: "merci", tr: "teşekkürler" },
+      "نعم": { en: "yes", es: "sí", fr: "oui", tr: "evet" },
+      "لا": { en: "no", es: "no", fr: "non", tr: "hayır" },
+      "تمام": { en: "great", es: "genial", fr: "super", tr: "harika" },
+      "قهوة": { en: "coffee", es: "café", fr: "café", tr: "kahve" },
+      "اليوم": { en: "today", es: "hoy", fr: "aujourd'hui", tr: "bugün" },
+      "غدا": { en: "tomorrow", es: "mañana", fr: "demain", tr: "yarın" },
+      "غداً": { en: "tomorrow", es: "mañana", fr: "demain", tr: "yarın" },
+      "بكرا": { en: "tomorrow", es: "mañana", fr: "demain", tr: "yarın" },
+      "الان": { en: "now", es: "ahora", fr: "maintenant", tr: "şimdi" },
+      "الآن": { en: "now", es: "ahora", fr: "maintenant", tr: "şimdi" },
+      "هلأ": { en: "now", es: "ahora", fr: "maintenant", tr: "şimdi" },
+      "وين": { en: "where", es: "dónde", fr: "où", tr: "nerede" },
+      "أين": { en: "where", es: "dónde", fr: "où", tr: "nerede" },
+      "شغل": { en: "work", es: "trabajo", fr: "travail", tr: "iş" },
+      "البيت": { en: "home", es: "casa", fr: "maison", tr: "ev" },
+      "الجامعة": { en: "university", es: "universidad", fr: "université", tr: "üniversite" },
+      "سعيد": { en: "happy", es: "feliz", fr: "heureux", tr: "mutlu" },
+      "مساء": { en: "evening", es: "tardes", fr: "soir", tr: "akşam" },
+      "صباح": { en: "morning", es: "días", fr: "matin", tr: "sabah" },
+      "الخير": { en: "good", es: "buenos", fr: "bon", tr: "iyi" },
+      "أحب": { en: "love", es: "amo", fr: "aime", tr: "seviyorum" },
+      "احب": { en: "love", es: "amo", fr: "aime", tr: "seviyorum" },
+      "hola": { en: "Hello", ar: "مرحباً", fr: "Bonjour", tr: "Merhaba" },
+      "gracias": { en: "Thank you", ar: "شكراً", fr: "Merci", tr: "Teşekkürler" }
+    };
+
+    function normalizeForMatch(s) {
+      return (s || "").trim().toLowerCase()
+        .replace(/[؟?!.,،؛:]/g, "")
+        .replace(/[إأآا]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي")
+        .replace(/\s+/g, " ");
+    }
+
+    function autoDetectAndFixPair(text) {
+      const hasArabic = /[\u0600-\u06FF]/.test(text);
+      const hasLatin = /[A-Za-z]/.test(text);
+      if (hasArabic && simPair.src !== "AR") {
+        simPair.src = "AR";
+        if (simPair.tgt === "AR") simPair.tgt = "EN";
+      } else if (!hasArabic && hasLatin && simPair.src === "AR") {
+        simPair.src = "EN";
+        if (simPair.tgt === "EN") simPair.tgt = "AR";
+      }
+    }
+
+    function instantLocalTranslate(text, tgtCode) {
+      const clean = (text || "").trim();
+      const tgt = (tgtCode || "en").toLowerCase();
+      if (!clean) return { main: "", alts: [], exact: true };
+      const norm = normalizeForMatch(clean);
+
+      // 1. Exact phrase match
+      for (const p of PHRASE_DICT) {
+        if (p.keys.some(k => normalizeForMatch(k) === norm)) {
+          return { main: p[tgt] || p.en, alts: (p.alts && p.alts[tgt]) || [], exact: true };
+        }
+      }
+
+      // 2. Word-by-word instant preview while cloud API finishes
+      const words = clean.split(/\s+/);
+      let hits = 0;
+      const mapped = words.map(w => {
+        const k = w.toLowerCase().replace(/[؟?!.,،؛:]/g, "");
+        if (WORD_DICT[k] && WORD_DICT[k][tgt] !== undefined) {
+          hits++;
+          return WORD_DICT[k][tgt];
+        }
+        return w;
+      }).filter(Boolean).join(" ");
+
+      if (hits === words.length && hits > 0) {
+        return { main: mapped, alts: [], exact: true };
+      }
+      return { main: hits > 0 ? mapped : "", alts: [], exact: false };
+    }
+
+    async function cloudTranslateLive(text, srcCode, tgtCode) {
+      const cacheKey = `${srcCode}|${tgtCode}|${text}`;
+      if (simTransCache.has(cacheKey)) return simTransCache.get(cacheKey);
+
+      const sl = srcCode.toLowerCase();
+      const tl = tgtCode.toLowerCase();
+
+      // Provider 1: Google Translate public gtx endpoint (CORS-friendly, fast, accurate)
+      try {
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(text)}`;
+        const res = await fetch(url, { mode: "cors", credentials: "omit" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && Array.isArray(data[0])) {
+            const translated = data[0].map(seg => (Array.isArray(seg) ? seg[0] : "")).join("").trim();
+            if (translated) {
+              simTransCache.set(cacheKey, translated);
+              return translated;
+            }
+          }
+        }
+      } catch (_) {}
+
+      // Provider 2: MyMemory public translation API fallback
+      try {
+        const url2 = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(sl)}|${encodeURIComponent(tl)}`;
+        const res2 = await fetch(url2, { mode: "cors", credentials: "omit" });
+        if (res2.ok) {
+          const d2 = await res2.json();
+          const t2 = d2 && d2.responseData && d2.responseData.translatedText;
+          if (t2 && !/MYMEMORY WARNING/i.test(t2)) {
+            simTransCache.set(cacheKey, t2.trim());
+            return t2.trim();
+          }
+        }
+      } catch (_) {}
+
+      return null;
+    }
+
+    function syncLiveOutputDOM() {
+      const pill = document.getElementById("simChatInputPill");
+      const outSpan = document.getElementById("simTranslatedOutput");
+      const outTag = document.getElementById("simOutTag");
+      const micBtn = document.getElementById("simSendIcon");
+      const clearX = document.getElementById("simClearX");
+      const pairBtn = document.getElementById("simPairMini");
+      const altsBar = document.getElementById("simLiveStrip");
+
+      if (pairBtn) pairBtn.textContent = `${simPair.src}⇄${simPair.tgt}`;
+      if (clearX) clearX.classList.toggle("show", simDraft.length > 0);
+
+      const isArUI = currentLang === "ar";
+      const placeholder = isArUI ? "إدخال الرسالة" : currentLang === "es" ? "Escribe un mensaje" : "Message";
+
+      if (pill && outSpan) {
+        if (!simDraft.trim()) {
+          pill.classList.remove("has-translation", "has-raw");
+          outSpan.classList.remove("ltr-out");
+          outSpan.textContent = placeholder;
+          if (outTag) outTag.style.display = "none";
+          if (micBtn) {
+            micBtn.classList.remove("ready-send");
+            micBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/></svg>`;
+          }
+        } else if (liveTranslateOn) {
+          pill.classList.add("has-translation");
+          pill.classList.remove("has-raw");
+          const shown = simTranslatedText || (simTranslatingNow ? (isArUI ? "جاري الترجمة..." : "Translating...") : simDraft);
+          const isTgtArabic = simPair.tgt === "AR";
+          outSpan.classList.toggle("ltr-out", !isTgtArabic);
+          outSpan.textContent = shown;
+          if (outTag) {
+            outTag.style.display = "inline-block";
+            outTag.textContent = simTranslatingNow ? "•••" : `→ ${simPair.tgt}`;
+          }
+          if (micBtn) {
+            micBtn.classList.add("ready-send");
+            micBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>`;
+          }
+        } else {
+          pill.classList.remove("has-translation");
+          pill.classList.add("has-raw");
+          outSpan.classList.toggle("ltr-out", !/[\u0600-\u06FF]/.test(simDraft));
+          outSpan.textContent = simDraft;
+          if (outTag) outTag.style.display = "none";
+          if (micBtn) {
+            micBtn.classList.add("ready-send");
+            micBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>`;
+          }
+        }
+      }
+
+      if (altsBar) {
+        const pairs = [
+          { src: "AR", tgt: "EN", lbl: "AR→EN" },
+          { src: "AR", tgt: "ES", lbl: "AR→ES" },
+          { src: "AR", tgt: "FR", lbl: "AR→FR" },
+          { src: "AR", tgt: "TR", lbl: "AR→TR" },
+          { src: "EN", tgt: "AR", lbl: "EN→AR" }
+        ];
+        if (simAlts.length > 0 && simDraft.trim()) {
+          altsBar.innerHTML = simAlts.map(a => `<button type="button" class="lk-alt" data-alt-val="${a.replace(/"/g, "&quot;")}">✨ ${a}</button>`).join("");
+          altsBar.querySelectorAll("[data-alt-val]").forEach(b => {
+            b.addEventListener("click", () => simSendMessage(b.dataset.altVal));
+          });
+        } else {
+          altsBar.innerHTML = pairs.map(p => {
+            const on = simPair.src === p.src && simPair.tgt === p.tgt;
+            return `<button type="button" class="lk-alt lang-chip ${on ? "on" : ""}" data-set-pair="${p.src}:${p.tgt}">${p.lbl}</button>`;
+          }).join("");
+          altsBar.querySelectorAll("[data-set-pair]").forEach(b => {
+            b.addEventListener("click", () => {
+              const [s, t] = b.dataset.setPair.split(":");
+              simPair = { src: s, tgt: t };
+              if (s === "AR") simKbdLang = "ar";
+              else if (s === "ES") simKbdLang = "es";
+              else simKbdLang = "en";
+              triggerLiveTranslateUpdate(simDraft, true);
+              renderPhone();
+            });
+          });
+        }
+      }
+    }
+
+    function triggerLiveTranslateUpdate(text, immediateCloud = false) {
+      simDraft = text;
+      const clean = text.trim();
+      clearTimeout(simDebounceTimer);
+
+      if (!clean || !liveTranslateOn) {
+        simTranslatedText = "";
+        simAlts = [];
+        simTranslatingNow = false;
+        syncLiveOutputDOM();
+        return;
+      }
+
+      autoDetectAndFixPair(clean);
+      const local = instantLocalTranslate(clean, simPair.tgt);
+      simAlts = local.alts || [];
+
+      if (local.exact && local.main) {
+        simTranslatedText = local.main;
+        simTranslatingNow = false;
+        syncLiveOutputDOM();
+        return;
+      }
+
+      // Show partial local preview if available, then fetch real cloud translation
+      simTranslatedText = local.main || "";
+      simTranslatingNow = true;
+      syncLiveOutputDOM();
+
+      const seq = ++simReqSeq;
+      const runCloud = async () => {
+        const res = await cloudTranslateLive(clean, simPair.src, simPair.tgt);
+        if (seq !== simReqSeq) return;
+        simTranslatingNow = false;
+        if (res) {
+          simTranslatedText = res;
+        } else if (!simTranslatedText) {
+          simTranslatedText = local.main || clean;
+        }
+        syncLiveOutputDOM();
+      };
+
+      if (immediateCloud) {
+        runCloud();
+      } else {
+        simDebounceTimer = setTimeout(runCloud, 260);
+      }
+    }
+
+    function simSendMessage(explicitText) {
+      let toSend = (explicitText !== undefined && explicitText !== null)
+        ? String(explicitText).trim()
+        : (liveTranslateOn && simTranslatedText.trim() ? simTranslatedText.trim() : simDraft.trim());
+      if (!toSend) return;
+
+      const nowStr = new Date().toTimeString().slice(0, 5);
+      simChat.push({
+        side: "out",
+        orig: toSend,
+        tr: { ar: simDraft.trim() || toSend, en: toSend, es: toSend, fr: toSend, tr: toSend },
+        divider: ""
+      });
+      if (simChat.length > 8) simChat.shift();
+
+      simDraft = "";
+      simTranslatedText = "";
+      simAlts = [];
+      simTranslatingNow = false;
+      renderPhone();
+      const body = document.querySelector(".ph-chat-body");
+      if (body) body.scrollTop = body.scrollHeight;
+
+      // Realistic foreign reply from María so the user can test Screen Translate (A+) on it!
+      clearTimeout(window.__simReplyTimer);
+      window.__simReplyTimer = setTimeout(() => {
+        const rep = AUTO_REPLIES[autoReplyIdx % AUTO_REPLIES.length];
+        autoReplyIdx++;
+        simChat.push({ side: "in", orig: rep.orig, tr: rep.tr, divider: nowStr });
+        if (simChat.length > 8) simChat.shift();
+        renderPhone();
+        const b2 = document.querySelector(".ph-chat-body");
+        if (b2) b2.scrollTop = b2.scrollHeight;
+      }, 900);
+    }
+
+    function triggerScreenScanToggle() {
+      screenTranslated = !screenTranslated;
+      simScanning = true;
+      renderPhone();
+      setTimeout(() => {
+        simScanning = false;
+        const body = document.querySelector(".ph-chat-body");
+        if (body) body.classList.remove("scanning");
+      }, 360);
+    }
+
+    function renderSimQuickBar() {
+      const bar = document.getElementById("simQuickBar");
+      if (!bar) return;
+      const isAr = currentLang === "ar";
+      const isEs = currentLang === "es";
+      const chips = isAr
+        ? [
+            { act: "phrase", val: "مرحبا كيف حالك", txt: "💬 جرّب: مرحبا كيف حالك" },
+            { act: "phrase", val: "أراك الساعة 5 للقهوة", txt: "☕ جرّب: أراك الساعة 5 للقهوة" },
+            { act: "scan", txt: screenTranslated ? "👁 إظهار الرسائل الأصلية" : "🌐 ترجم الشاشة الآن (A+)" },
+            { act: "tools", txt: "⚙ الأدوات واللغات" }
+          ]
+        : isEs
+        ? [
+            { act: "phrase", val: "Hola, ¿cómo estás?", txt: "💬 Probar: ¿Cómo estás?" },
+            { act: "phrase", val: "Nos vemos a las 5 para un café", txt: "☕ Probar: Café a las 5" },
+            { act: "scan", txt: screenTranslated ? "👁 Ver Original" : "🌐 Traducir Pantalla (A+)" },
+            { act: "tools", txt: "⚙ Herramientas" }
+          ]
+        : [
+            { act: "phrase", val: "مرحبا كيف حالك", txt: "💬 Try Arabic: مرحبا كيف حالك" },
+            { act: "phrase", val: "See you at 5pm for coffee", txt: "☕ Try: Coffee at 5pm" },
+            { act: "scan", txt: screenTranslated ? "👁 Show Original" : "🌐 Translate Screen (A+)" },
+            { act: "tools", txt: "⚙ Tools Hub" }
+          ];
+
+      bar.innerHTML = chips.map((c, idx) => `<button type="button" class="sim-quick-chip" data-idx="${idx}">${c.txt}</button>`).join("");
+      bar.querySelectorAll(".sim-quick-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = chips[Number(btn.dataset.idx)];
+          if (item.act === "scan") {
+            triggerScreenScanToggle();
+          } else if (item.act === "phrase") {
+            currentScreen = "live";
+            liveTranslateOn = true;
+            document.querySelectorAll(".showcase-tab").forEach(t => t.classList.toggle("active", t.dataset.screen === "live"));
+            updateShowcaseCaption();
+            triggerLiveTranslateUpdate(item.val, true);
+            renderPhone();
+            const inp = document.getElementById("simSourceInput");
+            if (inp) { inp.focus(); }
+          } else if (item.act === "tools") {
+            currentScreen = currentScreen === "tools" ? "live" : "tools";
+            document.querySelectorAll(".showcase-tab").forEach(t => t.classList.toggle("active", t.dataset.screen === currentScreen));
+            updateShowcaseCaption();
+            renderPhone();
+          }
+        });
+      });
+    }
+
+    function renderKeyboard(lang) {
+      if (simSymbolsMode) {
+        const s1 = ["1","2","3","4","5","6","7","8","9","0"];
+        const s2 = ["@","#","$","_","&","-","+","(",")","/"];
+        const s3 = ["*","\"","'",":",";","!","?","،","."];
+        return `
+          <div class="lk-kbd">
+            <div class="lk-row">${s1.map(k => `<div class="lk-k num" data-k-role="char">${k}</div>`).join("")}</div>
+            <div class="lk-row">${s2.map(k => `<div class="lk-k" data-k-role="char">${k}</div>`).join("")}</div>
+            <div class="lk-row">${s3.map(k => `<div class="lk-k" data-k-role="char">${k}</div>`).join("")}<div class="lk-k bksp" data-k-role="bksp">${SVG.bksp}</div></div>
+            <div class="lk-row">
+              <div class="lk-k fn" data-k-role="sym">ABC</div>
+              <div class="lk-k fn" data-k-role="emoji">${SVG.emoji}</div>
+              <div class="lk-k fn" data-k-role="globe">${SVG.globe}</div>
+              <div class="lk-k space" data-k-role="space">${lang === "ar" ? "العربية" : lang === "es" ? "Español" : "English"}</div>
+              <div class="lk-k enter" data-k-role="enter">↵</div>
+            </div>
+          </div>`;
+      }
+
+      const nums = ["1","2","3","4","5","6","7","8","9","0"];
+      const arRow2 = ["ض","ص","ث","ق","ف","غ","ع","ه","خ","ح","ج"];
+      const arRow3 = [
+        { k:"ش", s:"@" }, { k:"س", s:"#" }, { k:"ي", s:"$" }, { k:"ب", s:"_" },
+        { k:"ل", s:"&" }, { k:"ا", s:"-" }, { k:"ت", s:"+" }, { k:"ن", s:"(" },
+        { k:"م", s:")" }, { k:"ك", s:"/" }, { k:"ط", s:"*" }
+      ];
+      const arRow4 = ["ذ","ء","ؤ","ر","ى","ة","و","ز","ظ","د"];
+
+      const enRow2 = ["q","w","e","r","t","y","u","i","o","p"];
+      const enRow3 = ["a","s","d","f","g","h","j","k","l"];
+      const enRow4 = ["z","x","c","v","b","n","m"];
+
+      const spaceLbl = lang === "ar" ? "العربية" : lang === "es" ? "Español" : "English";
+
+      if (lang === "ar") {
+        return `
+          <div class="lk-kbd">
+            <div class="lk-row">${nums.map(n => `<div class="lk-k num" data-k-role="char" data-k-val="${n}">${n}</div>`).join("")}</div>
+            <div class="lk-row">${arRow2.map(k => `<div class="lk-k" data-k-role="char" data-k-val="${k}">${k}</div>`).join("")}</div>
+            <div class="lk-row">${arRow3.map(o => `<div class="lk-k" data-k-role="char" data-k-val="${o.k}"><span class="lk-k-sub">${o.s}</span>${o.k}</div>`).join("")}</div>
+            <div class="lk-row">
+              ${arRow4.map(k => `<div class="lk-k" data-k-role="char" data-k-val="${k}">${k}</div>`).join("")}
+              <div class="lk-k bksp" data-k-role="bksp">${SVG.bksp}</div>
+            </div>
+            <div class="lk-row">
+              <div class="lk-k fn" data-k-role="sym">?123</div>
+              <div class="lk-k fn" data-k-role="char" data-k-val="،">،</div>
+              <div class="lk-k fn" data-k-role="emoji">${SVG.emoji}</div>
+              <div class="lk-k fn" data-k-role="globe">${SVG.globe}</div>
+              <div class="lk-k space" data-k-role="space">${spaceLbl}</div>
+              <div class="lk-k fn" data-k-role="char" data-k-val=".">.</div>
+              <div class="lk-k enter" data-k-role="enter">↵</div>
+            </div>
+          </div>`;
+      }
+
+      return `
+        <div class="lk-kbd">
+          <div class="lk-row">${nums.map(n => `<div class="lk-k num" data-k-role="char" data-k-val="${n}">${n}</div>`).join("")}</div>
+          <div class="lk-row">${enRow2.map(k => `<div class="lk-k" data-k-role="char" data-k-val="${k}">${k}</div>`).join("")}</div>
+          <div class="lk-row">${enRow3.map(k => `<div class="lk-k" data-k-role="char" data-k-val="${k}">${k}</div>`).join("")}</div>
+          <div class="lk-row">
+            <div class="lk-k fn" data-k-role="fn">⇧</div>
+            ${enRow4.map(k => `<div class="lk-k" data-k-role="char" data-k-val="${k}">${k}</div>`).join("")}
+            <div class="lk-k bksp" data-k-role="bksp">${SVG.bksp}</div>
+          </div>
+          <div class="lk-row">
+            <div class="lk-k fn" data-k-role="sym">?123</div>
+            <div class="lk-k fn" data-k-role="char" data-k-val=",">,</div>
+            <div class="lk-k fn" data-k-role="emoji">${SVG.emoji}</div>
+            <div class="lk-k fn" data-k-role="globe">${SVG.globe}</div>
+            <div class="lk-k space" data-k-role="space">${spaceLbl}</div>
+            <div class="lk-k fn" data-k-role="char" data-k-val=".">.</div>
+            <div class="lk-k enter" data-k-role="enter">↵</div>
+          </div>
+        </div>`;
+    }
+
+    function renderPhone() {
+      const el = document.getElementById("phoneScreen");
+      if (!el) return;
+      const isAr = currentLang === "ar";
+      const isEs = currentLang === "es";
+
+      // Screen translation target language (AR when site is AR or keyboard is AR, else ES/AR)
+      const screenTgtKey = isAr ? "ar" : isEs ? "es" : "ar";
+      const pillTarget = "→ " + screenTgtKey.toUpperCase();
+      const pillState = screenTranslated
+        ? (isAr ? "تمت الترجمة" : isEs ? "Traducido" : "Translated")
+        : (isAr ? "الأصل" : "Original");
+
+      // Exact LinguaKey Top Bar matching image_a6daba.png & input_view.xml
+      const srcPlaceholder = simKbdLang === "ar"
+        ? "اكتب بالعربية للترجمة الفورية..."
+        : simKbdLang === "es"
+        ? "Escribe para traducir en vivo..."
+        : "Type here to translate live...";
+
+      const centerSlotHTML = liveTranslateOn
+        ? `<div class="lk-source-wrap">
+             <button type="button" class="lk-pair-mini" id="simPairMini" data-ph-act="swapPair" title="Swap Languages">${simPair.src}⇄${simPair.tgt}</button>
+             <input id="simSourceInput" class="lk-source-input" dir="auto" autocomplete="off" spellcheck="false" value="${simDraft.replace(/"/g, "&quot;")}" placeholder="${srcPlaceholder}" />
+             <span id="simClearX" class="lk-clear-x ${simDraft.length > 0 ? "show" : ""}" data-ph-act="clearDraft" title="Clear">✕</span>
+           </div>`
+        : `<div class="lk-center-icons">
+             <div class="lk-icon-btn ${currentScreen === "clipboard" ? "active" : ""}" data-ph-act="clipboard" title="Clipboard">${SVG.clip}</div>
+             <div class="lk-icon-btn ${currentScreen === "emoji" ? "active" : ""}" data-ph-act="emoji" title="Emoji">${SVG.emoji}</div>
+             <div class="lk-icon-btn ${currentScreen === "shortcuts" ? "active" : ""}" data-ph-act="shortcuts" title="Shortcuts">⚡</div>
+             <div class="lk-icon-btn ${currentScreen === "tools" ? "active" : ""}" data-ph-act="tools" title="Tools & Languages">${SVG.gear}</div>
+           </div>`;
+
+      const topBar = `
+        <div class="lk-topbar">
+          <div class="lk-side-pill ${liveTranslateOn ? "active" : ""}" data-ph-act="toggleLive" title="Live Typing Translation (文A)" style="font-size:12px;">文A</div>
+          <div class="lk-center-slot">${centerSlotHTML}</div>
+          <div class="lk-side-pill ${screenTranslated ? "active" : ""}" data-ph-act="screen" title="Screen Translate (A+)">
+            <svg width="18" height="15" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="16" rx="4"/>
+              <text x="12" y="13.5" text-anchor="middle" fill="currentColor" stroke="none" font-size="9.5" font-weight="800" font-family="sans-serif">A+</text>
+            </svg>
+          </div>
+        </div>`;
+
+      const liveStrip = liveTranslateOn && (currentScreen === "live" || currentScreen === "screen")
+        ? `<div class="lk-live-strip" id="simLiveStrip"></div>`
+        : "";
+
+      const backLbl = isAr ? "⌨ العودة للوحة" : isEs ? "⌨ Teclado" : "⌨ Keyboard";
+      let lower = "";
+
+      if (currentScreen === "tools") {
+        lower = `
+          ${topBar}
+          <div class="lk-panel">
+            <div class="lk-p-head">
+              <span class="lk-p-back">${backLbl}</span>
+              <span class="lk-p-title">${isAr ? "الأدوات واللغات" : isEs ? "Herramientas e Idiomas" : "Tools & Languages"}</span>
+            </div>
+            <div class="lk-lang-box">
+              <div class="lk-l-from" style="cursor:pointer;" data-ph-act="cyclePair">${isAr ? "من: " + simPair.src : "From: " + simPair.src}</div>
+              <div class="lk-l-swap" style="cursor:pointer;" data-ph-act="swapPair">⇄</div>
+              <div class="lk-l-to" style="cursor:pointer;" data-ph-act="cyclePair">${isAr ? "إلى: " + simPair.tgt : "To: " + simPair.tgt}</div>
+            </div>
+            <div class="lk-grid-3x2">
+              <div class="lk-tile" data-tile-act="clipboard"><span style="color:#8AB4F8;font-size:13px;">📋</span><span class="lk-tile-lbl">${isAr ? "الحافظة" : "Clipboard"}</span></div>
+              <div class="lk-tile" data-tile-act="scan"><span style="color:#81C995;font-size:13px;">🌐</span><span class="lk-tile-lbl">${isAr ? "ترجمة الشاشة" : "Screen Scan"}</span></div>
+              <div class="lk-tile" data-tile-act="ai"><span style="color:#C58AF9;font-size:13px;">✨</span><span class="lk-tile-lbl">${isAr ? "المساعد الذكي" : "AI Copilot"}</span></div>
+              <div class="lk-tile" data-tile-act="shortcuts"><span style="color:#FDD663;font-size:13px;">⚡</span><span class="lk-tile-lbl">${isAr ? "الاختصارات" : "Shortcuts"}</span></div>
+              <div class="lk-tile" data-tile-act="emoji"><span style="color:#FF8BCB;font-size:13px;">😊</span><span class="lk-tile-lbl">${isAr ? "الإيموجي" : "Emoji"}</span></div>
+              <div class="lk-tile" data-tile-act="live"><span style="color:#78D9EC;font-size:13px;">⌨</span><span class="lk-tile-lbl">${isAr ? "الكيبورد" : "Keyboard"}</span></div>
+            </div>
+          </div>`;
+      } else if (currentScreen === "shortcuts") {
+        lower = `
+          ${topBar}
+          <div class="lk-panel">
+            <div class="lk-p-head">
+              <span class="lk-p-back">${backLbl}</span>
+              <span class="lk-p-title">${isAr ? "⚡ الاختصارات السريعة" : "⚡ Quick Shortcuts"}</span>
+            </div>
+            <div class="lk-sc-wrap">
+              <div class="lk-sc-grid">
+                <div class="lk-sc-item" data-sc-val="أراك الساعة 5 للقهوة"><span class="lk-sc-k">/coffee</span><span class="lk-sc-v">${isAr ? "أراك الساعة 5 للقهوة" : "Coffee at 5pm"}</span></div>
+                <div class="lk-sc-item" data-sc-val="أنا في الطريق الآن"><span class="lk-sc-k">/way</span><span class="lk-sc-v">${isAr ? "أنا في الطريق الآن" : "On my way now"}</span></div>
+                <div class="lk-sc-item" data-sc-val="شكراً جزيلاً لك"><span class="lk-sc-k">/thanks</span><span class="lk-sc-v">${isAr ? "شكراً جزيلاً لك" : "Thank you so much"}</span></div>
+                <div class="lk-sc-item" data-sc-val="أحلام سعيدة"><span class="lk-sc-k">/gn</span><span class="lk-sc-v">${isAr ? "أحلام سعيدة" : "Sweet dreams"}</span></div>
+              </div>
+              <span style="font-size:9px;color:#8AB4F8;text-align:center;">${isAr ? "اضغط على أي اختصار لترجمته فوراً" : "Tap any shortcut to live-translate"}</span>
+            </div>
+          </div>`;
+      } else if (currentScreen === "clipboard") {
+        lower = `
+          ${topBar}
+          <div class="lk-panel">
+            <div class="lk-p-head">
+              <span class="lk-p-back">${backLbl}</span>
+              <span class="lk-p-title">${isAr ? "📋 الحافظة الذكية" : "📋 Smart Clipboard"}</span>
+            </div>
+            <div class="lk-sc-wrap">
+              <div class="lk-sc-item" data-sc-val="مرحبا كيف حالك"><span class="lk-sc-k">PINNED</span><span class="lk-sc-v">مرحبا كيف حالك</span></div>
+              <div class="lk-sc-item" data-sc-val="أنا مشغول الآن"><span class="lk-sc-k">RECENT</span><span class="lk-sc-v">أنا مشغول الآن</span></div>
+              <div class="lk-sc-item" data-sc-val="أراك غداً"><span class="lk-sc-k">RECENT</span><span class="lk-sc-v">أراك غداً</span></div>
+            </div>
+          </div>`;
+      } else if (currentScreen === "ai") {
+        lower = `
+          ${topBar}
+          <div class="lk-panel">
+            <div class="lk-p-head">
+              <span class="lk-p-back">${backLbl}</span>
+              <span class="lk-p-title">${isAr ? "✨ ردود المساعد الذكي" : "✨ AI Copilot Replies"}</span>
+            </div>
+            <div class="lk-sc-wrap">
+              <div class="lk-sc-item" data-direct-send="Good luck in class! Text me when you finish 😊"><span class="lk-sc-k" style="color:#C58AF9;">FRIENDLY</span><span class="lk-sc-v">Good luck in class! Text me when you finish 😊</span></div>
+              <div class="lk-sc-item" data-direct-send="Take your time, we can talk later! 🫶"><span class="lk-sc-k" style="color:#81C995;">WARM</span><span class="lk-sc-v">Take your time, we can talk later! 🫶</span></div>
+              <div class="lk-sc-item" data-direct-send="No rush at all! Focus on your class 👍"><span class="lk-sc-k" style="color:#8AB4F8;">SHORT</span><span class="lk-sc-v">No rush at all! Focus on your class 👍</span></div>
+            </div>
+          </div>`;
+      } else if (currentScreen === "emoji") {
+        const ems = ["😂","🫶","😅","❤️","🔥","✨","☕","👍","😊","🙌","🚗","🎉","😍","🙏","😎","🇪🇸"];
+        lower = `
+          ${topBar}
+          <div class="lk-panel">
+            <div class="lk-p-head">
+              <span class="lk-p-back">${backLbl}</span>
+              <span class="lk-p-title">${isAr ? "😊 الإيموجي" : "😊 Emoji"}</span>
+            </div>
+            <div class="lk-emoji-grid">
+              ${ems.map(e => `<div class="lk-emoji-cell" data-em="${e}">${e}</div>`).join("")}
+            </div>
+          </div>`;
+      } else {
+        lower = `${topBar}${liveStrip}${renderKeyboard(simKbdLang)}`;
+      }
+
+      const chatHtml = simChat.map(m => {
+        const dividerHtml = m.divider ? `<div class="ph-time">${m.divider}</div>` : "";
+        const txt = (screenTranslated && m.side === "in" && m.tr && m.tr[screenTgtKey]) ? m.tr[screenTgtKey] : m.orig;
+        const isRtlText = /[\u0600-\u06FF]/.test(txt);
+        const glowCls = (screenTranslated && m.side === "in") ? " translated-glow" : "";
+        if (m.side === "in") {
+          return `${dividerHtml}
+            <div class="ph-msg-row in">
+              <div class="ph-bubble in${isRtlText ? " rtl" : ""}${glowCls}">${txt}</div>
+              <div class="ph-mini-av">M<span class="ph-mini-flag">🇪🇸</span></div>
+            </div>`;
+        }
+        return `${dividerHtml}
+          <div class="ph-msg-row out">
+            <div class="ph-bubble out${isRtlText ? " rtl" : ""}">${txt}</div>
+          </div>`;
+      }).join("");
+
+      const floatPillHtml = screenTranslated
+        ? `<div class="lk-float-wrap">
+             <span class="lk-float-pill" id="simToggleScreenBtn" title="Toggle Original / Translated">
+               <span>${pillState}</span>
+               <span class="lk-float-badge">${pillTarget}</span>
+               <span style="color:#9CA3AF;">↻</span>
+               <span style="color:#EF4444;">✕</span>
+             </span>
+           </div>`
+        : "";
+
+      el.innerHTML = `
+        <div class="ph-status">
+          <div class="ph-st-left">
+            <span class="ph-batt">⚡66</span>
+            <span class="ph-st-net">4G+ • 0.37</span>
+          </div>
+          <div class="ph-camera"></div>
+          <span>3:19</span>
+        </div>
+
+        <div class="ph-chat-top">
+          <div class="ph-top-icons">
+            <span>•••</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+          </div>
+          <div class="ph-user-right">
+            <div>
+              <div class="ph-uname">María</div>
+              <div class="ph-usub">13:19</div>
+            </div>
+            <span class="ph-back-chev">›</span>
+          </div>
+        </div>
+
+        ${floatPillHtml}
+
+        <div class="ph-chat-body ${simScanning ? "scanning" : ""}" id="simChatBody">
+          ${chatHtml}
+        </div>
+
+        <div class="ph-composer">
+          <div class="ph-mic-btn" id="simSendIcon" title="Send"></div>
+          <div class="ph-input-pill" id="simChatInputPill" title="Live Translated Message Output">
+            <span class="ph-out-tag" id="simOutTag" style="display:none;">→ EN</span>
+            <span class="ph-out-text" id="simTranslatedOutput"></span>
+          </div>
+        </div>
+
+        <div class="ph-app-strip">
+          <div class="ph-app-ic" data-ph-act="ai" title="AI Replies">💬</div>
+          <div class="ph-app-ic" data-ph-act="toggleLive" title="Translate">文A</div>
+          <div class="ph-app-ic" data-ph-act="shortcuts" title="Shortcuts">🎁</div>
+          <div class="ph-app-ic" data-ph-act="emoji" title="Emoji">😊</div>
+          <div class="ph-app-ic" data-ph-act="clipboard" title="Clipboard">🖼️</div>
+          <div class="ph-app-ic" data-ph-act="tools" title="Tools">⊕</div>
+        </div>
+
+        ${lower}
+      `;
+
+      // Sync output pill & alternatives without destroying focus
+      syncLiveOutputDOM();
+
+      // Wire events
+      const tBtn = document.getElementById("simToggleScreenBtn");
+      if (tBtn) tBtn.addEventListener("click", triggerScreenScanToggle);
+
+      const chatInputPill = document.getElementById("simChatInputPill");
+      if (chatInputPill) {
+        chatInputPill.addEventListener("click", () => {
+          if (!liveTranslateOn) {
+            liveTranslateOn = true;
+            currentScreen = "live";
+            renderPhone();
+          }
+          const srcInp = document.getElementById("simSourceInput");
+          if (srcInp) srcInp.focus();
+        });
+      }
+
+      const srcInput = document.getElementById("simSourceInput");
+      if (srcInput) {
+        srcInput.addEventListener("input", e => {
+          triggerLiveTranslateUpdate(e.target.value, false);
+        });
+        srcInput.addEventListener("keydown", e => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            simSendMessage();
+          }
+        });
+      }
+
+      const sendIcon = document.getElementById("simSendIcon");
+      if (sendIcon) {
+        sendIcon.addEventListener("click", () => {
+          if (simDraft.trim()) {
+            simSendMessage();
+          } else {
+            const srcInp = document.getElementById("simSourceInput");
+            if (srcInp) srcInp.focus();
+          }
+        });
+      }
+
+      el.querySelectorAll("[data-ph-act]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          const act = btn.dataset.phAct;
+          if (act === "screen") { triggerScreenScanToggle(); return; }
+          if (act === "toggleLive") {
+            liveTranslateOn = !liveTranslateOn;
+            currentScreen = "live";
+            if (liveTranslateOn && simDraft.trim()) triggerLiveTranslateUpdate(simDraft, true);
+            renderPhone();
+            const inp = document.getElementById("simSourceInput");
+            if (inp) inp.focus();
+            return;
+          }
+          if (act === "clearDraft") {
+            simDraft = "";
+            simTranslatedText = "";
+            simAlts = [];
+            renderPhone();
+            const inp = document.getElementById("simSourceInput");
+            if (inp) inp.focus();
+            return;
+          }
+          if (act === "swapPair") {
+            const tmp = simPair.src;
+            simPair.src = simPair.tgt;
+            simPair.tgt = tmp;
+            simKbdLang = simPair.src === "AR" ? "ar" : simPair.src === "ES" ? "es" : "en";
+            if (simDraft.trim()) triggerLiveTranslateUpdate(simDraft, true);
+            renderPhone();
+            return;
+          }
+          if (act === "cyclePair") {
+            const pairs = [{src:"AR",tgt:"EN"},{src:"AR",tgt:"ES"},{src:"AR",tgt:"FR"},{src:"AR",tgt:"TR"},{src:"EN",tgt:"AR"}];
+            const idx = pairs.findIndex(x => x.src === simPair.src && x.tgt === simPair.tgt);
+            simPair = pairs[(idx + 1) % pairs.length];
+            simKbdLang = simPair.src === "AR" ? "ar" : "en";
+            if (simDraft.trim()) triggerLiveTranslateUpdate(simDraft, true);
+            renderPhone();
+            return;
+          }
+          currentScreen = currentScreen === act ? "live" : act;
+          document.querySelectorAll(".showcase-tab").forEach(t => t.classList.toggle("active", t.dataset.screen === currentScreen));
+          updateShowcaseCaption();
+          renderPhone();
+        });
+      });
+
+      const backBtn = el.querySelector(".lk-p-back");
+      if (backBtn) backBtn.addEventListener("click", () => {
+        currentScreen = "live";
+        document.querySelectorAll(".showcase-tab").forEach(t => t.classList.toggle("active", t.dataset.screen === "live"));
+        updateShowcaseCaption();
+        renderPhone();
+      });
+
+      el.querySelectorAll(".lk-tile[data-tile-act]").forEach(tile => {
+        tile.addEventListener("click", () => {
+          const a = tile.dataset.tileAct;
+          if (a === "scan") { triggerScreenScanToggle(); return; }
+          currentScreen = a;
+          document.querySelectorAll(".showcase-tab").forEach(t => t.classList.toggle("active", t.dataset.screen === currentScreen));
+          updateShowcaseCaption();
+          renderPhone();
+        });
+      });
+
+      el.querySelectorAll("[data-sc-val]").forEach(card => {
+        card.addEventListener("click", () => {
+          currentScreen = "live";
+          liveTranslateOn = true;
+          triggerLiveTranslateUpdate(card.dataset.scVal, true);
+          renderPhone();
+        });
+      });
+
+      el.querySelectorAll("[data-direct-send]").forEach(card => {
+        card.addEventListener("click", () => {
+          currentScreen = "live";
+          simSendMessage(card.dataset.directSend);
+        });
+      });
+
+      el.querySelectorAll(".lk-emoji-cell").forEach(cell => {
+        cell.addEventListener("click", () => {
+          currentScreen = "live";
+          triggerLiveTranslateUpdate(simDraft + cell.dataset.em, false);
+          renderPhone();
+        });
+      });
+
+      el.querySelectorAll(".lk-k").forEach(k => {
+        k.addEventListener("click", () => {
+          const role = k.dataset.kRole || "char";
+          if (role === "enter") {
+            simSendMessage();
+          } else if (role === "bksp") {
+            const next = simDraft.slice(0, -1);
+            const inp = document.getElementById("simSourceInput");
+            if (inp) inp.value = next;
+            triggerLiveTranslateUpdate(next, false);
+          } else if (role === "space") {
+            const next = simDraft + " ";
+            const inp = document.getElementById("simSourceInput");
+            if (inp) inp.value = next;
+            triggerLiveTranslateUpdate(next, false);
+          } else if (role === "sym") {
+            simSymbolsMode = !simSymbolsMode;
+            renderPhone();
+          } else if (role === "emoji") {
+            currentScreen = "emoji";
+            renderPhone();
+          } else if (role === "globe") {
+            simKbdLang = simKbdLang === "ar" ? "en" : simKbdLang === "en" ? "es" : "ar";
+            simPair.src = simKbdLang.toUpperCase();
+            if (simPair.src === simPair.tgt) simPair.tgt = simPair.src === "AR" ? "EN" : "AR";
+            if (simDraft.trim()) triggerLiveTranslateUpdate(simDraft, true);
+            renderPhone();
+          } else if (role === "char") {
+            const ch = k.dataset.kVal || k.textContent;
+            const next = simDraft + ch;
+            const inp = document.getElementById("simSourceInput");
+            if (inp) {
+              inp.value = next;
+              triggerLiveTranslateUpdate(next, false);
+            } else {
+              triggerLiveTranslateUpdate(next, false);
+              renderPhone();
+            }
+          }
+        });
+      });
+
+      renderSimQuickBar();
+    }
+
+    function applyLanguage(lang) {
+      currentLang = I18N[lang] ? lang : "en";
+      localStorage.setItem("linguakey_site_lang", currentLang);
+      const dict = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      document.title = dict.page_title;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) {
+          if (key.startsWith("ms")) el.innerHTML = dict[key];
+          else el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll(".lang-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === currentLang);
+      });
+
+      updateShowcaseCaption();
+      renderPhone();
+    }
+
+    function updateShowcaseCaption() {
+      const cap = document.getElementById("showcaseCaption");
+      const keyMap = { screen: "cap_screen", live: "cap_live", tools: "cap_tools", shortcuts: "cap_shortcuts" };
+      cap.textContent = I18N[currentLang][keyMap[currentScreen]];
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function triggerDownload() {
+      const modal = document.getElementById("downloadModal");
+      const modalSub = document.getElementById("modalSub");
+      const retryLink = document.getElementById("retryDownloadBtn");
+      if (retryLink) retryLink.href = LINGUAKEY_CONFIG.apkDownloadUrl;
+      modalSub.textContent = I18N[currentLang].mod_sub;
+      showToast(I18N[currentLang].toast_starting);
+      trackAnalyticsEvent('download_click', { app_version: LINGUAKEY_CONFIG.version });
+      modal.classList.add("open");
+      setTimeout(() => {
+        window.location.href = LINGUAKEY_CONFIG.apkDownloadUrl;
+      }, 250);
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+    document.querySelectorAll(".showcase-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        currentScreen = tab.dataset.screen;
+        document.querySelectorAll(".showcase-tab").forEach(t => t.classList.toggle("active", t === tab));
+        updateShowcaseCaption();
+        renderPhone();
+      });
+    });
+    document.querySelectorAll(".js-download-trigger").forEach(btn => {
+      btn.addEventListener("click", triggerDownload);
+    });
+    document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("downloadModal").classList.remove("open"));
+    document.getElementById("doneModalBtn").addEventListener("click", () => document.getElementById("downloadModal").classList.remove("open"));
+    document.getElementById("downloadModal").addEventListener("click", e => {
+      if (e.target.id === "downloadModal") e.target.classList.remove("open");
+    });
+    document.getElementById("copyShaBtn").addEventListener("click", () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(LINGUAKEY_CONFIG.sha256);
+      showToast(I18N[currentLang].toast_copied);
+    });
+    document.querySelectorAll(".faq-q").forEach(btn => {
+      btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
+    });
+
+    const saved = localStorage.getItem("linguakey_site_lang");
+
+    function trackAnalyticsEvent(eventType, extra = {}) {
+      if (!LINGUAKEY_CONFIG.apiBaseUrl) return;
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const payload = JSON.stringify({
+          event_type: eventType,
+          utm_source: params.get("utm_source") || params.get("ref") || "",
+          referrer: document.referrer || "",
+          site_lang: currentLang,
+          app_version: extra.app_version || ""
+        });
+        const endpoint = LINGUAKEY_CONFIG.apiBaseUrl.replace(/\/+$/, "") + "/api/analytics/event";
+        fetch(endpoint, {
+          method: "POST",
+          mode: "cors",
+          credentials: "omit",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: payload,
+          keepalive: true
+        }).catch(() => {});
+      } catch (_) {}
+    }
+
+    async function handleWebsiteActivation() {
+      const keyInput = document.getElementById("licenseKeyInput");
+      const devInput = document.getElementById("deviceIdInput");
+      const resBox = document.getElementById("activationResult");
+      const btn = document.getElementById("activateKeyBtn");
+      const dict = I18N[currentLang];
+
+      const keyVal = (keyInput.value || "").trim().toUpperCase();
+      const devVal = (devInput.value || "").trim().toUpperCase();
+
+      if (!keyVal) {
+        resBox.className = "act-result err";
+        resBox.textContent = dict.tr_err_empty;
+        return;
+      }
+
+      btn.disabled = true;
+      resBox.className = "act-result info";
+      resBox.textContent = dict.tr_checking;
+
+      try {
+        const endpoint = LINGUAKEY_CONFIG.apiBaseUrl.replace(/\/+$/, "") + "/api/license/verify";
+        const body = { license_key: keyVal };
+        if (devVal) body.device_id = devVal;
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+        const data = await response.json();
+        if (response.ok && data.ok) {
+          resBox.className = "act-result ok";
+          resBox.textContent = devVal ? dict.tr_ok_bound : dict.tr_ok_verified;
+        } else {
+          const map = {
+            invalid_key_format: dict.tr_err_format,
+            key_not_found: dict.tr_err_not_found,
+            key_expired: dict.tr_err_expired,
+            key_revoked: dict.tr_err_revoked,
+            key_device_limit_reached: dict.tr_err_limit
+          };
+          resBox.className = "act-result err";
+          resBox.textContent = map[data.error] || dict.tr_err_not_found;
+        }
+      } catch (_) {
+        resBox.className = "act-result err";
+        resBox.textContent = dict.tr_err_net;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById("activateKeyBtn").addEventListener("click", handleWebsiteActivation);
+    document.getElementById("telegramSupportBtn").href = LINGUAKEY_CONFIG.telegramBotUrl;
+
+    applyLanguage(saved && I18N[saved] ? saved : "en");
+    trackAnalyticsEvent("page_view");
+  </script>
+</body>
+</html>
